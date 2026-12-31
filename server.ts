@@ -93,6 +93,10 @@ export function app(): express.Express {
       return;
     }
 
+    if (Date.now() < retryAt || req.body?.readOnly) {
+      res.status(503).json({ message: 'Reload settings when the database is available' });
+      return;
+    }
     let settings: HomepageSettingsUpdate;
     try {
       settings = validateHomepageSettings(req.body);
@@ -263,8 +267,37 @@ function requirePool(): pg.Pool {
   return pool;
 }
 
+// Limit connection attempts during a Neon quota outage. Keep writes on Postgres.
+let retryAt = 0;
+let lastSettings: HomepageSettings | undefined;
+function quotaOutage(error: unknown): boolean {
+  if (!(error instanceof Error) || (error as pg.DatabaseError).code !== '53000' ||
+      !/exceeded the quota/i.test(error.message)) return false;
+  retryAt = Date.now() + 60_000;
+  return true;
+}
+
+function readOnlySettings(): HomepageSettings {
+  return { ...(lastSettings ?? { ...DEFAULT_HOMEPAGE_SETTINGS, heroVariant: 'apps' }), readOnly: true };
+}
+
+// The two SSR services share one database. Migration 007 locks the table
+// and only fills null selections, even if both services recover together.
+let recovery: Promise<void> | undefined;
+async function recoverCarouselColumn(): Promise<void> {
+  const file = join(dirname(fileURLToPath(import.meta.url)), '007_ai_carousel_products.sql');
+  const sql = readFileSync(file, 'utf8');
+  const client = await requirePool().connect();
+  try {
+    await client.query(sql);
+  } finally {
+    client.release(true);
+  }
+}
+
 async function readHomepageSettings(): Promise<HomepageSettings> {
   if (!pool) return { ...localHomepageSettings };
+  if (Date.now() < retryAt) return readOnlySettings();
 
   try {
     // mapHomepageSettings also accepts rows from before the two carousels were split.
@@ -276,9 +309,17 @@ async function readHomepageSettings(): Promise<HomepageSettings> {
     `);
 
     if (!result.rows[0]) return { ...DEFAULT_HOMEPAGE_SETTINGS };
-    return mapHomepageSettings(result.rows[0]);
+    const row = result.rows[0];
+    if (!('apps_carousel_product_slugs' in row) &&
+        existsSync(join(dirname(fileURLToPath(import.meta.url)), '007_ai_carousel_products.sql'))) {
+      recovery ??= recoverCarouselColumn().finally(() => { recovery = undefined; });
+      await recovery;
+    }
+    lastSettings = mapHomepageSettings(row);
+    return lastSettings;
   } catch (error) {
     // Pozwala wdrożyć kod przed migracją bez wyłączania całej strony SSR.
+    if (quotaOutage(error)) return readOnlySettings();
     if (isUndefinedTableError(error)) return { ...DEFAULT_HOMEPAGE_SETTINGS };
     throw error;
   }
@@ -316,7 +357,8 @@ async function saveHomepageSettings(settings: HomepageSettingsUpdate, adminEmail
     adminEmail,
   ]);
 
-  return mapHomepageSettings(result.rows[0]);
+  lastSettings = mapHomepageSettings(result.rows[0]);
+  return lastSettings;
 }
 
 function validateHomepageSettings(value: unknown): HomepageSettingsUpdate {
@@ -368,26 +410,38 @@ function isUndefinedTableError(error: unknown): boolean {
   return Boolean(error && typeof error === 'object' && (error as { code?: unknown }).code === '42P01');
 }
 
+async function publicContent<T, F>(query: () => Promise<T>, fallback: F): Promise<T | F> {
+  if (!pool || Date.now() < retryAt) return fallback;
+  try {
+    return await query();
+  } catch (error) {
+    if (quotaOutage(error)) return fallback;
+    throw error;
+  }
+}
+
 async function readBlogPosts() {
-  if (!pool) return BLOG_POSTS;
-  const result = await pool.query(`
-    select id, slug, title, excerpt, body, category, tags, author_name, image_url, published_at
-    from public.blog_posts
-    where status = 'published'
-    order by published_at desc
-  `);
-  return result.rows.map(mapPost);
+  return publicContent(async () => {
+    const result = await requirePool().query(`
+      select id, slug, title, excerpt, body, category, tags, author_name, image_url, published_at
+      from public.blog_posts
+      where status = 'published'
+      order by published_at desc
+    `);
+    return result.rows.map(mapPost);
+  }, BLOG_POSTS);
 }
 
 async function readBlogPost(slug: string) {
-  if (!pool) return BLOG_POSTS.find((post) => post.slug === slug);
-  const result = await pool.query(`
-    select id, slug, title, excerpt, body, category, tags, author_name, image_url, published_at
-    from public.blog_posts
-    where slug = $1 and status = 'published'
-    limit 1
-  `, [slug]);
-  return result.rows[0] ? mapPost(result.rows[0]) : undefined;
+  return publicContent(async () => {
+    const result = await requirePool().query(`
+      select id, slug, title, excerpt, body, category, tags, author_name, image_url, published_at
+      from public.blog_posts
+      where slug = $1 and status = 'published'
+      limit 1
+    `, [slug]);
+    return result.rows[0] ? mapPost(result.rows[0]) : undefined;
+  }, BLOG_POSTS.find((post) => post.slug === slug));
 }
 
 async function createBlogPost(input: {
@@ -419,30 +473,32 @@ async function createBlogPost(input: {
 }
 
 async function readEvents() {
-  if (!pool) return MEETUP_EVENTS;
-  const result = await pool.query(`
-    select e.id, e.slug, e.title, e.summary, e.description, e.starts_at, e.location, e.capacity, e.tags,
-      count(s.id)::int as signup_count
-    from public.meetup_events e
-    left join public.event_signups s on s.event_id = e.id
-    group by e.id
-    order by starts_at asc
-  `);
-  return result.rows.map(mapEvent);
+  return publicContent(async () => {
+    const result = await requirePool().query(`
+      select e.id, e.slug, e.title, e.summary, e.description, e.starts_at, e.location, e.capacity, e.tags,
+        count(s.id)::int as signup_count
+      from public.meetup_events e
+      left join public.event_signups s on s.event_id = e.id
+      group by e.id
+      order by starts_at asc
+    `);
+    return result.rows.map(mapEvent);
+  }, MEETUP_EVENTS);
 }
 
 async function readEvent(slug: string) {
-  if (!pool) return MEETUP_EVENTS.find((event) => event.slug === slug);
-  const result = await pool.query(`
-    select e.id, e.slug, e.title, e.summary, e.description, e.starts_at, e.location, e.capacity, e.tags,
-      count(s.id)::int as signup_count
-    from public.meetup_events e
-    left join public.event_signups s on s.event_id = e.id
-    where e.slug = $1
-    group by e.id
-    limit 1
-  `, [slug]);
-  return result.rows[0] ? mapEvent(result.rows[0]) : undefined;
+  return publicContent(async () => {
+    const result = await requirePool().query(`
+      select e.id, e.slug, e.title, e.summary, e.description, e.starts_at, e.location, e.capacity, e.tags,
+        count(s.id)::int as signup_count
+      from public.meetup_events e
+      left join public.event_signups s on s.event_id = e.id
+      where e.slug = $1
+      group by e.id
+      limit 1
+    `, [slug]);
+    return result.rows[0] ? mapEvent(result.rows[0]) : undefined;
+  }, MEETUP_EVENTS.find((event) => event.slug === slug));
 }
 
 async function createEvent(input: {

@@ -45,6 +45,7 @@ jobs:
 
       - name: Apply Neon homepage settings migration
         env:
+          ALLOW_READ_ONLY_DEPLOY: '1'
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
         run: >-
           node scripts/apply-neon-migration.mjs
@@ -59,6 +60,9 @@ jobs:
 
       - name: Build Angular SSR (browser + server)
         run: npm run build:ssr
+
+      - name: Ship the idempotent carousel migration for recovery after a quota outage
+        run: cp db/neon/007_ai_carousel_products.sql dist/webaby-angular/server/
 
       - name: Detect build output dirs
         shell: bash
