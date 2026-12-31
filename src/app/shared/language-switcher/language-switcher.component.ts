@@ -53,16 +53,8 @@ function normalizeLang(value: string | null | undefined): Lang | null {
   .item:hover { background: rgba(255,255,255,.08); }
   .item.active { outline: 2px solid rgba(255,255,255,.2); }
 
-  :host-context(.site-header.scrolled) .lang-btn {
-    color:#111; border-color: rgba(0,0,0,.25); background: transparent;
-  }
-  :host-context(.site-header.scrolled) .menu {
-    color:#111; background: rgba(255,255,255,.95); border-color: rgba(0,0,0,.2);
-  }
-  :host-context(.site-header.scrolled) .item:hover { background: rgba(0,0,0,.06); }
-
   /* === MOBILE: dockuj menu do LEWEJ i wyrównaj przycisk do lewej === */
-  @media (max-width: 900px){
+  @media (max-width: 980px){
     .lang-switch { width: 100%; }                 /* nieobowiązkowe, ale ładnie siada */
     .lang-btn { justify-content: flex-start; }    /* tekst + flaga przy lewej */
     .menu { left: 0; right: auto; }               /* ← kluczowa zmiana */
@@ -72,11 +64,11 @@ function normalizeLang(value: string | null | undefined): Lang | null {
     <div class="lang-switch" (keydown.escape)="closeMenu()" (keydown)="resetInactivityTimer()">
       <button class="lang-btn"
               (click)="toggleMenu()"
-              aria-haspopup="menu"
+              [attr.aria-label]="currentLabel()" aria-haspopup="menu"
               [attr.aria-expanded]="open"
               [attr.aria-controls]="'lang-menu'">
-        <span class="flag">{{ currentFlag() }}</span>
-        <span>{{ currentLabel() }}</span>
+        <span>{{ active().toUpperCase() }}</span>
+        <svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
       </button>
 
       <div class="menu" [class.open]="open" id="lang-menu" role="menu" #menuRef
@@ -85,7 +77,8 @@ function normalizeLang(value: string | null | undefined): Lang | null {
            (touchstart)="resetInactivityTimer()">
         <div
           class="item"
-          role="menuitem"
+          role="menuitem" [attr.tabindex]="open ? 0 : -1"
+          (keydown.enter)="switch(l.id)"
           *ngFor="let l of langs"
           [class.active]="active() === l.id"
           (click)="switch(l.id)"
@@ -110,6 +103,11 @@ export class LanguageSwitcherComponent implements OnDestroy {
   private inactivityTimer: any = null;
   private readonly INACTIVITY_MS = 2000;
 
+  private readonly langChanges = this.transloco.langChanges$.subscribe(lang => {
+    this.active.set(normalizeLang(lang) ?? 'en');
+    if (typeof document !== 'undefined') document.documentElement.lang = lang;
+  });
+
   constructor() {
     const urlLang = this._langFromUrl(); // 1) URL first
     const saved = (typeof localStorage !== 'undefined'
@@ -124,6 +122,7 @@ export class LanguageSwitcherComponent implements OnDestroy {
   }
 
   ngOnDestroy(): void {
+    this.langChanges.unsubscribe();
     this.clearInactivityTimer();
   }
 

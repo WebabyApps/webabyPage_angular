@@ -116,6 +116,69 @@
                 "desc": "Przenieś swoje posty z Facebooka w kilku kliknięciach.",
                 "imgAlt": "Aplikacja Social Migrate AI do migracji postów z Facebooka",
                 "title": "Social Migrate AI"
+            },
+            "aiDeveloper": {
+                "title": "AI Developer",
+                "category": "Nieruchomości",
+                "imgAlt": "Wizualizacja dwóch domów z ogrodami",
+                "desc": "Obejrzyj dom w 3D i wypróbuj różne aranżacje wnętrz przed przeprowadzką.",
+                "lead": "Przejdź przez dom w wirtualnym spacerze. Porównaj plany pięter z wizualizacjami AI i sprawdź, jak możesz urządzić każde z pomieszczeń.",
+                "features": [
+                    [
+                        "Spacer 3D",
+                        "Obejrzyj dom z różnych stron i zmień kolory w interaktywnym modelu."
+                    ],
+                    [
+                        "Układ pomieszczeń",
+                        "Sprawdź na rzutach, jak łączą się pomieszczenia na parterze i na piętrze."
+                    ],
+                    [
+                        "Aranżacje AI",
+                        "Wypróbuj różne ustawienia mebli i zobacz przykładowe aranżacje wnętrz oraz ogrodu."
+                    ]
+                ]
+            },
+            "miologopeda": {
+                "title": "Miologopeda",
+                "category": "Logopedia",
+                "imgAlt": "Logo Miologopedy z motywem fali głosowej",
+                "desc": "Asystent AI do analizy wyników badania i planowania terapii logopedycznej.",
+                "lead": "Miologopeda pomaga logopedom analizować wyniki badań miofunkcjonalnych i przygotować indywidualny plan terapii. O dalszym postępowaniu decyduje specjalista.",
+                "features": [
+                    [
+                        "Analiza badania",
+                        "Zestaw wyniki badania i zapytaj asystenta o kwestie, które warto jeszcze sprawdzić."
+                    ],
+                    [
+                        "Plan terapii",
+                        "Przygotuj propozycję etapów terapii i dobierz ćwiczenia do potrzeb pacjenta."
+                    ],
+                    [
+                        "Rozmowa głosowa",
+                        "Zadawaj pytania głosem i słuchaj odpowiedzi asystenta, korzystając z jego bazy wiedzy."
+                    ]
+                ]
+            },
+            "aiCost": {
+                "title": "AIGateway-X",
+                "category": "Infrastruktura AI",
+                "imgAlt": "Procesor AI z rozchodzącymi się ścieżkami",
+                "desc": "Kieruj zapytania do modeli AI, ustawiaj limity tokenów i śledź koszty każdego agenta.",
+                "lead": "Podłącz agentów do jednej bramki AI. Zobacz, który agent zużywa najwięcej tokenów i jak jego zapytania przekładają się na koszty.",
+                "features": [
+                    [
+                        "Wybór modelu",
+                        "Kieruj zapytania agentów do wybranych modeli przez wspólną bramkę."
+                    ],
+                    [
+                        "Limity tokenów",
+                        "Określ, ile tokenów może wykorzystać agent, aby kontrolować zużycie."
+                    ],
+                    [
+                        "Koszty agentów",
+                        "Porównuj koszty poszczególnych agentów i sprawdzaj, skąd biorą się wydatki."
+                    ]
+                ]
             }
         },
         "sections": {
@@ -125,13 +188,35 @@
             "products": {
                 "title": "Produkty"
             }
+        },
+        "studio": {
+            "top": "Tworzymy",
+            "focus": "aplikacje AI",
+            "classicTop": "Gry i aplikacje",
+            "classicFocus": "od Webaby",
+            "intro": "Zobacz dom w 3D, zaplanuj terapię logopedyczną lub sprawdź, ile kosztuje praca agentów AI.",
+            "classicIntro": "Projektujemy gry, które uczą przez zabawę, i aplikacje, które ułatwiają codzienną pracę.",
+            "cta": "Poznaj aplikacje",
+            "movie": "Film o Miologopedzie",
+            "heading": "Nasze aplikacje",
+            "about": "O Webaby",
+            "ribbon": [
+                "Agenci AI",
+                "Aplikacje webowe",
+                "Wizualizacje 3D",
+                "Aplikacje mobilne",
+                "Edukacja",
+                "Gry"
+            ]
         }
     },
     "nav": {
         "about": "O nas",
         "contact": "Kontakt",
         "home": "Strona główna",
-        "products": "Produkty"
+        "products": "Produkty",
+        "events": "Wydarzenia",
+        "login": "Zaloguj się"
     },
     "policy": {
         "global": {
@@ -145,5 +230,15 @@
         "discord": "Discord",
         "twitter": "Twitter / X",
         "youtube": "YouTube"
+    },
+    "productPage": {
+        "back": "Wszystkie produkty",
+        "open": "Otwórz aplikację",
+        "more": "Poznaj aplikację",
+        "features": "Jak to działa?",
+        "video": "Miologopeda w minutę",
+        "download": "Pobierz film",
+        "pause": "Wstrzymaj karuzelę",
+        "resume": "Wznów karuzelę"
     }
 }

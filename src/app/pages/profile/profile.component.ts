@@ -75,18 +75,13 @@ import { PRODUCTS } from '../../shared/models/producs.data';
 
             <section class="admin-grid" *ngIf="user.isAdmin; else userEvents">
               <form class="panel wide admin-settings" (ngSubmit)="saveHomepageSettings()">
-                <div class="settings-head">
-                  <div>
-                    <p class="meta">Strona główna</p>
-                    <h2>Widoczność i wygląd</h2>
-                    <p class="hint">Te ustawienia są wspólne dla webaby.io i webabyapps.webaby.io.</p>
-                  </div>
-                  <button type="submit" [disabled]="settingsSaving">
-                    {{ settingsSaving ? 'Zapisywanie…' : 'Zapisz ustawienia' }}
-                  </button>
+                <div>
+                  <p class="meta">Strona główna</p>
+                  <h2>Widoczność i wygląd</h2>
+                  <p class="hint">Obie witryny mają wspólne ustawienia bloga, intro i banera. Produkty w karuzeli wybierasz osobno.</p>
                 </div>
 
-                <div class="settings-toggles">
+                <div class="settings-toggles" (change)="settingsMessage = ''">
                   <label class="setting-card switch-row">
                     <input
                       type="checkbox"
@@ -112,8 +107,8 @@ import { PRODUCTS } from '../../shared/models/producs.data';
                   </label>
                 </div>
 
-                <fieldset class="hero-picker">
-                  <legend>Hero strony głównej</legend>
+                <fieldset class="hero-picker" (change)="settingsMessage = ''">
+                  <legend>Baner strony głównej</legend>
                   <label class="hero-option" [class.selected]="homepageSettings.heroVariant === 'classic'">
                     <input type="radio" name="heroVariant" value="classic" [(ngModel)]="homepageSettings.heroVariant" />
                     <span>
@@ -145,36 +140,49 @@ import { PRODUCTS } from '../../shared/models/producs.data';
                   </label>
                 </fieldset>
 
-                <fieldset class="product-picker">
+                <fieldset class="product-picker" [disabled]="settingsSaving">
                   <legend>Produkty w karuzeli</legend>
+                  <div class="carousel-sites" role="radiogroup" aria-label="Wybierz witrynę">
+                    <label *ngFor="let site of carouselSites" [class.selected]="activeCarousel === site">
+                      <input
+                        type="radio"
+                        name="carouselSite"
+                        [value]="site.key"
+                        [checked]="activeCarousel === site"
+                        (change)="activeCarousel = site"
+                      />
+                      {{ site.host }}
+                      <span>{{ homepageSettings[site.key].length }} / {{ carouselProducts.length }}</span>
+                    </label>
+                  </div>
                   <div class="product-picker__head">
-                    <p class="hint">
-                      Wybrano {{ homepageSettings.carouselProductSlugs.length }} z {{ carouselProducts.length }} produktów.
-                      Wybór obowiązuje na webaby.io i webabyapps.webaby.io.
+                    <p class="hint" aria-live="polite">
+                      Wybierz co najmniej jeden produkt dla <strong>{{ activeCarousel.host }}</strong>.
                     </p>
                     <button
                       type="button"
                       class="secondary-button"
-                      [disabled]="homepageSettings.carouselProductSlugs.length === carouselProducts.length"
+                      [disabled]="selectedProductSlugs.length === carouselProducts.length"
                       (click)="selectAllCarouselProducts()"
                     >Zaznacz wszystkie</button>
                   </div>
 
-                  <div class="product-options">
+                  <div class="product-options" role="group" [attr.aria-label]="activeCarousel.host">
                     <label
                       *ngFor="let product of carouselProducts"
                       class="product-option"
-                      [class.selected]="isCarouselProductSelected(product.slug)"
+                      [class.selected]="selectedProductSlugs.includes(product.slug)"
                     >
                       <input
+                        #productCheckbox
                         type="checkbox"
-                        [name]="'carouselProduct_' + product.slug"
-                        [ngModel]="isCarouselProductSelected(product.slug)"
-                        (ngModelChange)="toggleCarouselProduct(product.slug, $event)"
+                        [checked]="selectedProductSlugs.includes(product.slug)"
+                        [disabled]="selectedProductSlugs.length === 1 && selectedProductSlugs[0] === product.slug"
+                        (change)="toggleCarouselProduct(product.slug, productCheckbox.checked)"
                       />
                       <img
                         [src]="product.img"
-                        [alt]="('home.products.' + product.id + '.title') | transloco"
+                        alt=""
                         loading="lazy"
                       />
                       <span>
@@ -189,9 +197,12 @@ import { PRODUCTS } from '../../shared/models/producs.data';
                   <a [routerLink]="localized.root()" [queryParams]="{ intro: '1' }" target="_blank" rel="noopener">
                     Odtwórz intro w nowej karcie
                   </a>
-                  <p class="success" *ngIf="settingsMessage">{{ settingsMessage }}</p>
-                  <p class="error" *ngIf="settingsError">{{ settingsError }}</p>
+                  <button type="submit" [disabled]="settingsSaving">
+                    {{ settingsSaving ? 'Zapisywanie…' : 'Zapisz ustawienia obu witryn' }}
+                  </button>
                 </div>
+                <p class="success" role="status" *ngIf="settingsMessage">{{ settingsMessage }}</p>
+                <p class="error" role="alert" *ngIf="settingsError">{{ settingsError }}</p>
               </form>
 
               <form class="panel" (ngSubmit)="addPost()">
@@ -272,6 +283,11 @@ export class ProfileComponent {
   settingsMessage = '';
   settingsError = '';
   readonly carouselProducts = PRODUCTS;
+  readonly carouselSites = [
+    { host: 'webaby.io', key: 'carouselProductSlugs' },
+    { host: 'webabyapps.webaby.io', key: 'appsCarouselProductSlugs' },
+  ] as const;
+  activeCarousel: typeof this.carouselSites[number];
 
   constructor(
     private readonly auth: AuthService,
@@ -280,6 +296,7 @@ export class ProfileComponent {
     private readonly introSplash: IntroSplashService,
     private readonly homepageSettingsService: HomepageSettingsService,
   ) {
+    this.activeCarousel = this.carouselSites[this.homepageSettingsService.isAppsSite ? 1 : 0];
     this.user = this.auth.currentUser;
     this.auth.user$.subscribe((user) => {
       this.user = user;
@@ -300,40 +317,37 @@ export class ProfileComponent {
     this.auth.logout();
   }
 
-  isCarouselProductSelected(slug: string): boolean {
-    return this.homepageSettings.carouselProductSlugs.includes(slug);
+  get selectedProductSlugs(): string[] {
+    return this.homepageSettings[this.activeCarousel.key];
   }
 
   toggleCarouselProduct(slug: string, selected: boolean): void {
-    const current = this.homepageSettings.carouselProductSlugs;
-    if (!selected && current.length === 1 && current.includes(slug)) {
-      this.settingsError = 'Karuzela musi zawierać co najmniej jeden produkt.';
-      return;
-    }
-
-    const next = selected
+    const current = this.selectedProductSlugs;
+    this.setCarouselProducts(selected
       ? [...new Set([...current, slug])]
-      : current.filter((productSlug) => productSlug !== slug);
-
-    this.homepageSettings = {
-      ...this.homepageSettings,
-      carouselProductSlugs: next,
-    };
-    this.settingsError = '';
-    this.settingsMessage = '';
+      : current.filter((productSlug) => productSlug !== slug));
   }
 
   selectAllCarouselProducts(): void {
-    this.homepageSettings = {
-      ...this.homepageSettings,
-      carouselProductSlugs: this.carouselProducts.map((product) => product.slug),
-    };
+    this.setCarouselProducts(this.carouselProducts.map((product) => product.slug));
+  }
+
+  private setCarouselProducts(slugs: string[]): void {
+    if (!slugs.length) return;
+    this.homepageSettings[this.activeCarousel.key] = slugs;
     this.settingsError = '';
     this.settingsMessage = '';
   }
 
   saveHomepageSettings(): void {
     if (!this.user?.isAdmin || this.settingsSaving) return;
+
+    const empty = this.carouselSites.find(site => !this.homepageSettings[site.key].length);
+    if (empty) {
+      this.activeCarousel = empty;
+      this.settingsError = `Wybierz co najmniej jeden produkt dla ${empty.host}.`;
+      return;
+    }
 
     this.settingsSaving = true;
     this.settingsMessage = '';
@@ -342,7 +356,7 @@ export class ProfileComponent {
       next: (settings) => {
         this.homepageSettings = this.cloneHomepageSettings(settings);
         this.settingsSaving = false;
-        this.settingsMessage = 'Ustawienia strony głównej zostały zapisane.';
+        this.settingsMessage = 'Zapisano ustawienia obu witryn.';
         if (settings.showIntro) this.introSplash.reset();
       },
       error: () => {
@@ -430,6 +444,7 @@ export class ProfileComponent {
     return {
       ...settings,
       carouselProductSlugs: [...settings.carouselProductSlugs],
+      appsCarouselProductSlugs: [...settings.appsCarouselProductSlugs],
     };
   }
 }

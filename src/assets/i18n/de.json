@@ -116,6 +116,69 @@
         "title": "PlanetLingua",
         "desc": "Eine Sprachlern-App mit täglichen 30-Minuten-Missionen, Spiel-Boni, Reisen zwischen Sprachplaneten und Raketen-Anpassung.",
         "imgAlt": "PlanetLingua – tägliches Sprachenlernen mit spielerischem Fortschritt"
+      },
+      "aiDeveloper": {
+        "title": "AI Developer",
+        "category": "Immobilien",
+        "imgAlt": "Visualisierung zweier Häuser mit Gärten",
+        "desc": "Besichtigen Sie ein Haus in 3D und testen Sie vor dem Einzug verschiedene Einrichtungsideen.",
+        "lead": "Machen Sie einen virtuellen Rundgang. Vergleichen Sie Grundrisse mit KI-Bildern und planen Sie die Einrichtung der einzelnen Räume.",
+        "features": [
+          [
+            "3D-Rundgang",
+            "Betrachten Sie das Haus aus verschiedenen Blickwinkeln und ändern Sie die Farben im interaktiven Modell."
+          ],
+          [
+            "Grundrisse",
+            "Sehen Sie, wie die Räume im Erdgeschoss und im Obergeschoss miteinander verbunden sind."
+          ],
+          [
+            "KI-Visualisierungen",
+            "Probieren Sie verschiedene Möbelanordnungen aus und sehen Sie sich Beispiele für Räume und Garten an."
+          ]
+        ]
+      },
+      "miologopeda": {
+        "title": "Miologopeda",
+        "category": "Logopädie",
+        "imgAlt": "Logo von Miologopeda mit einer Schallwelle",
+        "desc": "KI-Assistent für die Auswertung von Befunden und die Planung der Sprachtherapie.",
+        "lead": "Miologopeda hilft logopädischen Fachkräften, myofunktionelle Befunde auszuwerten und individuelle Therapiepläne zu entwerfen. Die Fachkraft entscheidet über das weitere Vorgehen.",
+        "features": [
+          [
+            "Befunde auswerten",
+            "Führen Sie Befunde zusammen und fragen Sie den Assistenten, was Sie noch untersuchen könnten."
+          ],
+          [
+            "Therapie planen",
+            "Entwerfen Sie einzelne Therapiephasen und wählen Sie passende Übungen für Ihre Patienten."
+          ],
+          [
+            "Sprachdialog",
+            "Stellen Sie Fragen per Sprache und hören Sie Antworten aus der Wissensdatenbank des Assistenten."
+          ]
+        ]
+      },
+      "aiCost": {
+        "title": "AIGateway-X",
+        "category": "KI-Infrastruktur",
+        "imgAlt": "KI-Prozessor mit Leiterbahnen",
+        "desc": "Leiten Sie Anfragen an KI-Modelle weiter, setzen Sie Tokenlimits und verfolgen Sie die Kosten pro Agent.",
+        "lead": "Verbinden Sie Ihre Agenten mit einem zentralen KI-Gateway. Sehen Sie, welcher Agent die meisten Token nutzt und was seine Anfragen kosten.",
+        "features": [
+          [
+            "Modellauswahl",
+            "Leiten Sie Anfragen Ihrer Agenten über ein gemeinsames Gateway an ausgewählte Modelle weiter."
+          ],
+          [
+            "Tokenlimits",
+            "Legen Sie fest, wie viele Token ein Agent verwenden darf, um den Verbrauch zu steuern."
+          ],
+          [
+            "Kosten pro Agent",
+            "Vergleichen Sie die Kosten einzelner Agenten und erkennen Sie, wo Ausgaben entstehen."
+          ]
+        ]
       }
     },
     "sections": {
@@ -125,13 +188,35 @@
       "products": {
         "title": "Produkte"
       }
+    },
+    "studio": {
+      "top": "Wir entwickeln",
+      "focus": "KI-Apps",
+      "classicTop": "Apps & Spiele",
+      "classicFocus": "von Webaby",
+      "intro": "Unsere KI-Tools unterstützen Fachkräfte bei virtuellen Hausbesichtigungen, der Therapieplanung und der Kontrolle von Modellkosten.",
+      "classicIntro": "Wir entwickeln Lernspiele, die Spaß machen, und Apps, die den Arbeitsalltag erleichtern.",
+      "cta": "Apps entdecken",
+      "movie": "Miologopeda im Video",
+      "heading": "Unsere Apps",
+      "about": "Über Webaby",
+      "ribbon": [
+        "KI-Agenten",
+        "Web-Apps",
+        "3D-Visualisierung",
+        "Mobile Apps",
+        "Bildung",
+        "Spiele"
+      ]
     }
   },
   "nav": {
     "about": "Über uns",
     "contact": "Kontakt",
     "home": "Startseite",
-    "products": "Produkte"
+    "products": "Produkte",
+    "events": "Veranstaltungen",
+    "login": "Anmelden"
   },
   "policy": {
     "global": {
@@ -146,5 +231,15 @@
     "twitter": "Twitter / X",
     "youtube": "YouTube"
   },
-  "title": "Webaby"
+  "title": "Webaby",
+  "productPage": {
+    "back": "Alle Produkte",
+    "open": "App öffnen",
+    "more": "App entdecken",
+    "features": "So funktioniert es",
+    "video": "Miologopeda in einer Minute",
+    "download": "Video herunterladen",
+    "pause": "Karussell anhalten",
+    "resume": "Karussell fortsetzen"
+  }
 }

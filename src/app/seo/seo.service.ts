@@ -3,7 +3,8 @@ import { Inject, Injectable } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { NavigationEnd, Router } from '@angular/router';
 import { filter, startWith } from 'rxjs/operators';
-import { PRODUCTS } from '../shared/models/producs.data';
+import { AI_PRODUCTS, PRODUCTS } from '../shared/models/producs.data';
+import { TranslocoService } from '@jsverse/transloco';
 import { BLOG_POSTS, MEETUP_EVENTS } from '../content/content.seed';
 
 type SeoConfig = {
@@ -90,6 +91,7 @@ export class SeoService {
     private readonly router: Router,
     private readonly title: Title,
     private readonly meta: Meta,
+    private readonly transloco: TranslocoService,
     @Inject(DOCUMENT) private readonly document: Document
   ) {}
 
@@ -233,6 +235,16 @@ export class SeoService {
     const productSlug = this.productSlug(routePath);
     if (productSlug) {
       const product = PRODUCTS.find((item) => item.slug === productSlug);
+      if (product && AI_PRODUCTS.includes(product)) {
+        const key = 'home.products.' + product.id;
+        return {
+          title: this.transloco.translate(key + '.title') + ' | Webaby',
+          description: this.transloco.translate(key + '.desc'),
+          path,
+          image: `${SITE_URL}/${product.img}`,
+          type: 'product',
+        };
+      }
       const copy = productCopy[productSlug];
 
       return {

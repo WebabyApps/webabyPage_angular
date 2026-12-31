@@ -2,6 +2,7 @@
 import { Component, Inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
+import { LocalizedRoutingService } from '../../i18n/localized-routing.service';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { MatButtonModule } from '@angular/material/button';
 import { QRCodeComponent } from 'angularx-qrcode';
@@ -213,7 +214,8 @@ export class ProductDialogComponent {
   constructor(
     @Inject(MAT_DIALOG_DATA) public data: ProductDialogData,
     private ref: MatDialogRef<ProductDialogComponent>,
-    private router: Router
+    private router: Router,
+    private localized: LocalizedRoutingService
   ) {
     this.cfg = {
       showImage: data.showImage ?? true,
@@ -240,7 +242,7 @@ goToDetails(ev?: Event) {
   const slug = this.data.slug;
   this.ref.close('details');
   queueMicrotask(() => {
-    this.router.navigate(['/products', slug]);
+    this.router.navigate(this.localized.path('products', slug));
   });
 }
 

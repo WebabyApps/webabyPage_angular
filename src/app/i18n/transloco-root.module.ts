@@ -7,7 +7,11 @@ import {
   TranslocoModule, TranslocoLoader, Translation,
   translocoConfig, provideTransloco,
 } from '@jsverse/transloco';
-import { DebugMissingHandler } from './debug-missing.handler';
+import en from '../../assets/i18n/en.json';
+import de from '../../assets/i18n/de.json';
+import pl from '../../assets/i18n/pl.json';
+
+const dictionaries: Record<string, Translation> = { en, de, pl };
 
 const SUPPORTED_LANGS = new Set(['en', 'pl', 'de']);
 
@@ -34,9 +38,9 @@ export class TranslocoHttpLoader implements TranslocoLoader {
       (typeof data?.scopePath === 'string' && data.scopePath) ||
       (scopeFromLang || null);
 
-    const path = scope
-      ? `assets/i18n/${scope}/${realLang}.json`
-      : `assets/i18n/${realLang}.json`;
+    // Both SSR and the browser need the same copy for the first paint.
+    if (!scope) return of(dictionaries[realLang]);
+    const path = `assets/i18n/${scope}/${realLang}.json`;
 
     // 3) Na serwerze nie ładuj tłumaczeń przez HTTP — zwróć pusty obiekt synchronicznie.
     //    Klient załaduje tłumaczenia po hydratacji.

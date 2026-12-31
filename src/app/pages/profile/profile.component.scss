@@ -111,16 +111,8 @@ h1 {
   padding: clamp(18px, 3vw, 28px);
 }
 
-.settings-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-}
-
-.settings-head h2,
-.settings-head p {
-  margin-top: 0;
+.admin-settings p {
+  margin: 0;
 }
 
 .settings-toggles {
@@ -152,6 +144,7 @@ h1 {
 .hero-picker {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  min-width: 0;
   gap: 12px;
   margin: 0;
   border: 0;
@@ -193,6 +186,7 @@ h1 {
 
 .product-picker {
   display: grid;
+  min-width: 0;
   gap: 14px;
   margin: 0;
   border: 0;
@@ -201,9 +195,17 @@ h1 {
 
 .product-picker__head {
   display: flex;
-  align-items: end;
+  align-items: center;
   justify-content: space-between;
   gap: 18px;
+}
+
+.product-picker__head strong {
+  color: #e8eaed;
+}
+
+.product-picker__head button:disabled {
+  cursor: default;
 }
 
 .product-picker legend {
@@ -212,8 +214,50 @@ h1 {
   font-weight: 800;
 }
 
-.product-picker .hint {
+.carousel-sites {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  padding: 5px;
+  border: 1px solid #2a3a4c;
+  border-radius: 12px;
+  background: #080d12;
+}
+
+.carousel-sites label {
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.carousel-sites label:hover {
+  background: #162430;
+}
+
+.carousel-sites label.selected {
+  background: rgba(79, 209, 197, .15);
+  color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.carousel-sites input {
+  width: 16px;
+  height: 16px;
   margin: 0;
+  accent-color: var(--accent);
+}
+
+.carousel-sites span {
+  padding: 2px 9px;
+  border-radius: 6px;
+  background: #080d12;
+  font-size: .82rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .product-options {
@@ -281,12 +325,9 @@ h1 {
 .settings-actions {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 18px;
   flex-wrap: wrap;
-}
-
-.settings-actions p {
-  margin: 0;
 }
 
 .switch-row {
@@ -294,10 +335,10 @@ h1 {
   grid-template-columns: none;
   align-items: center;
   gap: 10px;
-  white-space: nowrap;
 }
 
 .switch-row input {
+  flex-shrink: 0;
   width: 18px;
   height: 18px;
   accent-color: var(--accent);
@@ -365,16 +406,18 @@ ul {
   .admin-grid,
   .profile-head,
   .settings-toggles,
-  .hero-picker {
-    grid-template-columns: 1fr;
+  .hero-picker,
+  .carousel-sites {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .settings-head {
-    align-items: stretch;
-    flex-direction: column;
+  .carousel-sites label {
+    padding: 10px 8px;
+    font-size: .9rem;
+    gap: 6px;
   }
 
-  .settings-head button {
+  .settings-actions button {
     width: 100%;
   }
 
