@@ -27,7 +27,7 @@
     @for (product of products; track product.slug) {
       @let key = 'home.products.' + product.id;
       <article class="card">
-        <div class="art" [class.speech]="product.id === 'miologopeda'">
+        <div class="art" [class.exam]="product.id === 'aiExamTutor'" [class.speech]="product.id === 'miologopeda'">
           <img [src]="product.img" [alt]="t(key + '.imgAlt')" draggable="false" loading="lazy" decoding="async">
           @if (hasPage(product)) {
             <span class="category">{{ t(key + '.category') }}</span>

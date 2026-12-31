@@ -40,6 +40,11 @@ h2 { font-size: clamp(32px, 3vw, 44px); }
 h3 { font-size: 24px; margin: 22px 0 10px; letter-spacing: -.025em; }
 p { line-height: 1.65; color: #b7c1d6; margin: 0; }
 .copy p { margin-bottom: 32px; font-size: clamp(17px, 1.4vw, 20px); max-width: 46ch; }
+.aiexamtutor {
+  .visual img { object-fit: contain; background: linear-gradient(120deg, #0b123d, #050315); }
+  .store-name { font-size: 15px; }
+  .studio-action { white-space: normal; }
+}
 .studio-action { background-color: var(--color); }
 .visual, figure { position: relative; }
 .visual img, app-miologopeda-video {
