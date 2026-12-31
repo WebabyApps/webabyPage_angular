@@ -12,7 +12,7 @@ let server;
 
 try {
   process.chdir(directory);
-  Object.assign(process.env, { ADMIN_EMAIL: admin, DATABASE_URL: '', PORT: '0' });
+  Object.assign(process.env, { ADMIN_EMAIL: admin, DATABASE_URL: '', WEBABY_PG_SOCKET: '', PORT: '0' });
 
   const { app } = await import('../dist/webaby-angular/server/server.mjs');
   server = app().listen(0, '127.0.0.1');
