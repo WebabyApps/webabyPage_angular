@@ -1,4 +1,4 @@
-import { BlogPost, MeetupEvent } from './content.models';
+import type { BlogPost, MeetupEvent } from './content.models';
 
 export const BLOG_POSTS: BlogPost[] = [
   {

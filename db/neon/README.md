@@ -1,5 +1,7 @@
 # Neon setup
 
+Production now uses [PostgreSQL on OVH](../vps/README.md). These historical instructions are for the former Neon instance.
+
 Use Neon as the production Postgres database for Webaby blog posts, meetup events and event signups.
 
 ## Create project
