@@ -4,6 +4,7 @@ import { AI_PRODUCTS, PRODUCT_SLUGS } from '../shared/models/producs.data';
 export type HomepageHeroVariant = 'classic' | 'apps';
 
 export type HomepageSettings = {
+  readOnly?: boolean;
   showBlog: boolean;
   showIntro: boolean;
   heroVariant: HomepageHeroVariant;
@@ -37,6 +38,7 @@ function normalizeSlugs(value: unknown, fallback: string[]): string[] {
 export function normalizeHomepageSettings(value: Partial<HomepageSettings> | null | undefined): HomepageSettings {
   const carouselProductSlugs = normalizeSlugs(value?.carouselProductSlugs, DEFAULT_HOMEPAGE_SETTINGS.carouselProductSlugs);
   return {
+    ...(value?.readOnly ? { readOnly: true } : {}),
     showBlog: typeof value?.showBlog === 'boolean' ? value.showBlog : DEFAULT_HOMEPAGE_SETTINGS.showBlog,
     showIntro: typeof value?.showIntro === 'boolean' ? value.showIntro : DEFAULT_HOMEPAGE_SETTINGS.showIntro,
     heroVariant: value?.heroVariant === 'apps' || value?.heroVariant === 'classic'

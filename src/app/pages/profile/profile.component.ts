@@ -197,7 +197,8 @@ import { PRODUCTS } from '../../shared/models/producs.data';
                   <a [routerLink]="localized.root()" [queryParams]="{ intro: '1' }" target="_blank" rel="noopener">
                     Odtwórz intro w nowej karcie
                   </a>
-                  <button type="submit" [disabled]="settingsSaving">
+                  <p *ngIf="homepageSettings.readOnly" role="status">Baza jest tymczasowo niedostępna. To ustawienia podglądu. Odśwież stronę po przywróceniu dostępu.</p>
+                  <button type="submit" [disabled]="settingsSaving || homepageSettings.readOnly">
                     {{ settingsSaving ? 'Zapisywanie…' : 'Zapisz ustawienia obu witryn' }}
                   </button>
                 </div>
@@ -340,7 +341,7 @@ export class ProfileComponent {
   }
 
   saveHomepageSettings(): void {
-    if (!this.user?.isAdmin || this.settingsSaving) return;
+    if (!this.user?.isAdmin || this.settingsSaving || this.homepageSettings.readOnly) return;
 
     const empty = this.carouselSites.find(site => !this.homepageSettings[site.key].length);
     if (empty) {
