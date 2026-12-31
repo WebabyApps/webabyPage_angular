@@ -7,6 +7,7 @@ export type CardProduct = {
 };
 
 export const AI_PRODUCTS: CardProduct[] = [
+  { id: 'aiExamTutor', slug: 'aiexamtutor', img: 'assets/products/aiexamtutor/icon.png', appUrl: 'https://aiexamtutor.webaby.io/' },
   { id: 'aiDeveloper', slug: 'aideveloper', img: 'assets/products/aideveloper/house.webp', appUrl: 'https://aideveloper.webaby.io/' },
   { id: 'miologopeda', slug: 'logopeda-assist', img: 'assets/products/logopeda-assist/logo.png', appUrl: 'https://logopeda-assist.webaby.io/login' },
   { id: 'aiCost', slug: 'ai-cost', img: 'assets/products/ai-cost/gateway.svg', appUrl: 'https://ai-cost.webaby.io/login' },

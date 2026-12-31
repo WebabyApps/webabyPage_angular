@@ -117,6 +117,29 @@
                 "imgAlt": "Aplikacja Social Migrate AI do migracji postów z Facebooka",
                 "title": "Social Migrate AI"
             },
+            "aiExamTutor": {
+                "title": "Egzaminy bez Spiny",
+                "category": "Edukacja",
+                "imgAlt": "Egzaminy bez Spiny",
+                "desc": "Matura i egzamin ósmoklasisty 2027. Twój osobisty korepetytor AI.",
+                "lead": "Matura i egzamin ósmoklasisty 2027. Twój osobisty korepetytor AI.",
+                "publisher": "Producent",
+                "open": "Otwórz aplikację (wymaga logowania)",
+                "features": [
+                    [
+                        "Wybierz egzamin",
+                        "Przygotuj się do matury lub egzaminu ósmoklasisty. Wybierz przedmiot i zaplanuj naukę."
+                    ],
+                    [
+                        "Rozwiązuj arkusze CKE",
+                        "Ćwicz na zadaniach z poprzednich lat i sprawdź, które tematy warto powtórzyć."
+                    ],
+                    [
+                        "Zapytaj korepetytora AI",
+                        "Gdy utkniesz, poproś o wskazówkę lub wyjaśnienie konkretnego kroku."
+                    ]
+                ]
+            },
             "aiDeveloper": {
                 "title": "AI Developer",
                 "category": "Nieruchomości",

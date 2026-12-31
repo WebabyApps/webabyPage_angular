@@ -13,6 +13,7 @@ Webaby focuses on software development, playful education, AI-assisted workflows
 
 ## Products
 
+- [Egzaminy bez Spiny](https://webaby.io/products/aiexamtutor) is a personal AI tutor by Webaby for the 2027 Polish Matura and eighth-grade exams.
 - [AI Developer](https://webaby.io/products/aideveloper) offers a 3D home tour, floor plans and AI interior visualizations.
 - [Miologopeda](https://webaby.io/products/logopeda-assist) helps speech therapists review assessment results and plan therapy.
 - [AIGateway-X](https://webaby.io/products/ai-cost) routes AI requests and tracks token limits and spending per agent.

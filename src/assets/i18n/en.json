@@ -117,6 +117,29 @@
                 "imgAlt": "App Social Migrate AI for your posts migration",
                 "title": "Social Migrate AI"
             },
+            "aiExamTutor": {
+                "title": "Egzaminy bez Spiny",
+                "category": "Education",
+                "imgAlt": "Egzaminy bez Spiny",
+                "desc": "Your personal AI tutor for the 2027 Polish Matura and eighth-grade exams.",
+                "lead": "Your personal AI tutor for the 2027 Polish Matura and eighth-grade exams.",
+                "publisher": "Developer",
+                "open": "Open app (sign-in required)",
+                "features": [
+                    [
+                        "Choose your exam",
+                        "Select the Matura or the eighth-grade exam, pick a subject and plan your study sessions."
+                    ],
+                    [
+                        "Practise with CKE papers",
+                        "Try past exam questions and find out which topics need more work."
+                    ],
+                    [
+                        "Ask your AI tutor",
+                        "If you get stuck, ask for a hint or an explanation of a specific step."
+                    ]
+                ]
+            },
             "aiDeveloper": {
                 "title": "AI Developer",
                 "category": "Real estate",

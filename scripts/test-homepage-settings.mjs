@@ -36,7 +36,7 @@ try {
   ];
   const initial = await request();
   assert.deepEqual(initial.carouselProductSlugs, main);
-  assert.deepEqual(initial.appsCarouselProductSlugs, ['aideveloper', 'logopeda-assist', 'ai-cost', ...main]);
+  assert.deepEqual(initial.appsCarouselProductSlugs, ['aiexamtutor', 'aideveloper', 'logopeda-assist', 'ai-cost', ...main]);
 
   const appsOnly = { ...initial, appsCarouselProductSlugs: ['logopeda-assist', 'docuflow'] };
   assert.deepEqual(await request(appsOnly), appsOnly);
