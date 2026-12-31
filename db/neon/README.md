@@ -28,7 +28,10 @@ To enable the homepage controls in the admin panel, also apply:
 ```sql
 \i db/neon/005_homepage_settings.sql
 \i db/neon/006_homepage_carousel_products.sql
+\i db/neon/007_ai_carousel_products.sql
 ```
+
+Migration 007 keeps the existing selection for webaby.io and www.webaby.io. It copies that selection to webabyapps.webaby.io and adds the three new AI apps there. Admins can then edit each list independently. Rerunning the migration preserves both selections.
 
 ## Environment
 

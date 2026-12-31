@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1440 810" width="1440" height="810">
+  <title>AIGateway-X</title>
+  <defs>
+    <radialGradient id="board" r=".66">
+      <stop stop-color="#6024bc"/>
+      <stop offset=".48" stop-color="#211057"/>
+      <stop offset=".8" stop-color="#090b30"/>
+      <stop offset="1" stop-color="#03051a"/>
+    </radialGradient>
+    <radialGradient id="light">
+      <stop stop-color="#ddceff"/>
+      <stop offset=".07" stop-color="#ae7cff"/>
+      <stop offset=".32" stop-color="#8439ff" stop-opacity=".73"/>
+      <stop offset="1" stop-color="#5512f4" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="blue">
+      <stop stop-color="#297aff" stop-opacity=".56"/>
+      <stop offset="1" stop-color="#0446fd" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="edge">
+      <stop stop-color="#3c70ff"/>
+      <stop offset=".017" stop-color="#bedaff"/>
+      <stop offset=".035" stop-color="#544bdf"/>
+      <stop offset=".22" stop-color="#2a1585"/>
+      <stop offset=".47" stop-color="#7450dc"/>
+      <stop offset=".5" stop-color="#e4d7ff"/>
+      <stop offset=".526" stop-color="#8647e9"/>
+      <stop offset=".76" stop-color="#411496"/>
+      <stop offset=".966" stop-color="#8446ef"/>
+      <stop offset=".989" stop-color="#e6c6ff"/>
+      <stop offset="1" stop-color="#862efa"/>
+    </linearGradient>
+    <linearGradient id="rim">
+      <stop stop-color="#56dbff"/>
+      <stop offset=".19" stop-color="#768bff"/>
+      <stop offset=".48" stop-color="#eeeaff"/>
+      <stop offset=".73" stop-color="#9b74ff"/>
+      <stop offset="1" stop-color="#ffc0ff"/>
+    </linearGradient>
+    <linearGradient id="glass" x2="1" y2="1">
+      <stop stop-color="#dfd5ff"/>
+      <stop offset=".12" stop-color="#8056f4"/>
+      <stop offset=".34" stop-color="#4523c0"/>
+      <stop offset=".74" stop-color="#2b0d7b"/>
+      <stop offset=".93" stop-color="#8545e9"/>
+      <stop offset="1" stop-color="#edc5ff"/>
+    </linearGradient>
+    <linearGradient id="reflection" x1="0" y1="1" x2=".95" y2=".08">
+      <stop stop-color="#74bdff" stop-opacity=".75"/>
+      <stop offset=".35" stop-color="#8f9cff" stop-opacity=".08"/>
+      <stop offset=".53" stop-color="#facbff" stop-opacity=".22"/>
+      <stop offset=".532" stop-color="#b39aff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#db97ff" stop-opacity=".56"/>
+    </linearGradient>
+    <linearGradient id="copper">
+      <stop stop-color="#4f56e2"/>
+      <stop offset=".44" stop-color="#4ccfff"/>
+      <stop offset=".83" stop-color="#c5a6ff"/>
+      <stop offset="1" stop-color="#9253f1"/>
+    </linearGradient>
+    <filter id="halo" x="-.45" y="-.45" width="1.9" height="1.9" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+    <filter id="bloom" x="-.5" y="-.5" width="2" height="2" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="22"/>
+    </filter>
+    <pattern id="grid" width="88" height="46" patternUnits="userSpaceOnUse">
+      <path d="M0 0 88 46M88 0 0 46" fill="none" stroke="#9786ff" stroke-width=".8" opacity=".17"/>
+      <circle cx="44" cy="23" r="1.3" fill="#beb0ff" opacity=".48"/>
+    </pattern>
+    <pattern id="micro" width="15" height="15" patternUnits="userSpaceOnUse">
+      <path d="M0 0H15V15" fill="none" stroke="#b09bff" opacity=".26"/>
+    </pattern>
+    <!-- Circuit paths behind the package. -->
+    <g id="traces" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path stroke-width="2.6" d="M-20 142H101L247 218H364L517 298M-20 178H90L219 245H346L492 321M-20 198H78L204 264H319L452 333
+        M-20 295H94L203 352H403M88 391H161L203 369H398M-20 429H81L156 390H412M-20 456H96L183 411H436
+        M-20 531H94L188 482H397M-20 557H99L205 502H421M-20 637L217 514H451M-20 667L237 533H454
+        M-20 791L297 626H363L542 533M41 831L327 682H449L573 617M140 840L385 713H471L635 628
+        M337 840L487 762H542L666 698M528 861L706 768V688M655 857V813L720 779" />
+      <path stroke-width="2" d="M-20 44H176L417 169H569M149 6L448 161H543M305-20L511 87V139L621 196
+        M390-20L592 85V166M427-23L633 84V147M585-19V21L703 82V178M634-19V14L720 59
+        M-20 83H139L321 178H412L559 255M-20 113H107L278 202H382L521 274M-20 213H68L188 276H308L430 340
+        M-20 260H99L249 338H411M30 378H119L156 359M-20 511H86L180 462H425M-20 709L260 563H411M-20 727L270 576H462
+        M-20 816L309 645H379L528 568M221 837L414 737H517L648 669M435 830L556 767H586L688 714M584 830L694 773"/>
+    </g>
+    <path id="signal" fill="none" stroke-linecap="round" stroke-linejoin="round"
+      d="M-20 157H95L237 231H353L496 305M-20 315H91L154 348
+      M-20 482H96L194 431H390M-20 688L251 547H436
+      M-20 839L322 661H407L572 575M300 838L462 754H533L681 677
+      M228-18L460 103V139L567 195M-20 100H127L300 190H405L521 250"/>
+    <g id="node">
+      <ellipse rx="39" ry="31" fill="url(#light)"/>
+      <ellipse rx="10" ry="6" fill="#201555" stroke="#9c7cff" stroke-width="2"/>
+      <ellipse rx="5.6" ry="3.7" fill="#e1faff"/>
+    </g>
+    <g id="nodes">
+      <use xlink:href="#node" x="353" y="231"/>
+      <use xlink:href="#node" x="154" y="348"/>
+      <use xlink:href="#node" x="194" y="431"/>
+      <use xlink:href="#node" x="251" y="547"/>
+      <use xlink:href="#node" x="407" y="661"/>
+      <use xlink:href="#node" x="533" y="754"/>
+      <use xlink:href="#node" x="460" y="103"/>
+      <use xlink:href="#node" x="127" y="100"/>
+      <use xlink:href="#node" x="88" y="391"/>
+      <use xlink:href="#node" x="94" y="531"/>
+      <use xlink:href="#node" x="156" y="359"/>
+    </g>
+    <g id="circuit">
+      <use xlink:href="#traces" stroke="url(#copper)" opacity=".49"/>
+      <use xlink:href="#signal" stroke="#553fff" stroke-width="16" filter="url(#halo)"/>
+      <use xlink:href="#signal" stroke="url(#copper)" stroke-width="4"/>
+      <use xlink:href="#signal" stroke="#e4dfff" stroke-width="2" stroke-dasharray="65 620 150 280 100 252"/>
+      <use xlink:href="#nodes"/>
+    </g>
+    <!-- The three plates share a 1 : .52 axonometric projection. -->
+    <rect id="plate" width="400" height="400" rx="24" transform="matrix(1 .52 -1 .52 720 86)"/>
+    <path id="lip" d="M344 281.52 Q320 294 344 306.48 L696 489.52 Q720 502 744 489.52 L1096 306.48 Q1120 294 1096 281.52" fill="none"/>
+    <path id="wall" d="M344 281.52 Q320 294 344 306.48 L696 489.52 Q720 502 744 489.52 L1096 306.48 Q1120 294 1096 281.52 V327.52 Q1120 340 1096 352.48 L744 535.52 Q720 548 696 535.52 L344 352.48 Q320 340 344 327.52Z"/>
+    <g id="pins" transform="matrix(1 .52 0 1 365 318)">
+      <path d="M0 23H330" stroke="#27146f" stroke-width="29" stroke-dasharray="11 4"/>
+      <path d="M0 21H330" stroke="#a48eff" stroke-width="25" stroke-dasharray="3 12"/>
+      <path d="M0 13H330" stroke="#e1dfff" stroke-width="7" stroke-dasharray="3 12"/>
+    </g>
+    <g id="glassLayer">
+      <use xlink:href="#wall" fill="url(#edge)" opacity=".9"/>
+      <use xlink:href="#lip" y="45" stroke="url(#rim)" stroke-width="3"/>
+      <use xlink:href="#lip" y="38" stroke="#ac8dff" stroke-width="1.4"/>
+      <use xlink:href="#plate" fill="url(#glass)" stroke="url(#rim)" stroke-width="5"/>
+      <use xlink:href="#plate" fill="url(#reflection)"/>
+      <use xlink:href="#lip" stroke="#e2deff" stroke-width="2.8"/>
+    </g>
+    <g id="lightStrip">
+      <use xlink:href="#lip" stroke="#a447ff" stroke-width="57" filter="url(#bloom)"/>
+      <use xlink:href="#lip" stroke="url(#rim)" stroke-width="26" filter="url(#halo)"/>
+      <use xlink:href="#lip" stroke="url(#rim)" stroke-width="11"/>
+      <use xlink:href="#lip" stroke="#fffaff" stroke-width="5"/>
+    </g>
+    <path id="letters" fill-rule="evenodd" d="M61 300 135 100H195L270 300H217L204 258H125L111 300ZM138 218H191L165 139ZM288 100H339V300H288Z"/>
+    <g id="spark">
+      <ellipse rx="78" ry="54" fill="url(#light)"/>
+      <path d="M-45 0 -4 -2 0 -25 4 -2 45 0 4 2 0 25 -4 2Z" fill="#f3f5ff"/>
+      <circle r="5" fill="#fff"/>
+    </g>
+  </defs>
+
+  <rect width="1440" height="810" fill="url(#board)"/>
+  <ellipse cx="282" cy="430" rx="500" ry="320" fill="url(#blue)"/>
+  <ellipse cx="1080" cy="348" rx="630" ry="450" fill="url(#light)" opacity=".72"/>
+  <rect width="1440" height="810" fill="url(#grid)"/>
+  <use xlink:href="#circuit"/>
+  <use xlink:href="#circuit" transform="translate(1440) scale(-1 1)"/>
+  <ellipse cx="720" cy="514" rx="570" ry="310" fill="url(#light)"/>
+
+  <g transform="translate(0 190)">
+    <use xlink:href="#plate" y="42" stroke="#7952fc" stroke-width="47" fill="#05071e" filter="url(#bloom)"/>
+    <use xlink:href="#glassLayer"/>
+    <use xlink:href="#pins"/>
+    <use xlink:href="#pins" transform="translate(1440) scale(-1 1)"/>
+  </g>
+  <use xlink:href="#lightStrip" y="164"/>
+  <g transform="translate(0 95)">
+    <use xlink:href="#glassLayer"/>
+    <use xlink:href="#lip" y="19" stroke="url(#rim)" stroke-width="6" stroke-dasharray="2 8"/>
+  </g>
+  <use xlink:href="#lightStrip" y="69"/>
+  <use xlink:href="#glassLayer"/>
+  <use xlink:href="#lip" y="7" stroke="#dbcbff" stroke-width="1.2"/>
+
+  <g transform="matrix(1 .52 -1 .52 720 86)">
+    <rect x="14" y="14" width="372" height="372" rx="17" stroke="url(#rim)" stroke-width="1.5" fill="url(#micro)"/>
+    <rect x="24" y="24" width="352" height="352" rx="14" stroke="#dfcaff" stroke-width="3" stroke-dasharray="2 9" opacity=".83" fill="none"/>
+    <rect x="38" y="38" width="324" height="324" rx="10" stroke="#b4a1ff" stroke-width="1.8" fill="#1e085a" fill-opacity=".29"/>
+    <path d="M38 99V49Q38 38 49 38H99M301 38H351Q362 38 362 49V99M362 301V351Q362 362 351 362H301M99 362H49Q38 362 38 351V301" fill="none" stroke="#d7d1ff" stroke-width="5"/>
+    <use xlink:href="#letters" fill="#ad6bff" filter="url(#bloom)"/>
+    <use xlink:href="#letters" fill="#e1caff" filter="url(#halo)"/>
+    <use xlink:href="#letters" fill="#ab87ff" x="5" y="5"/>
+    <use xlink:href="#letters" fill="#fff"/>
+  </g>
+  <use xlink:href="#spark" x="367" y="270"/>
+  <use xlink:href="#spark" x="935" y="452"/>
+  <use xlink:href="#spark" x="555" y="574"/>
+  <use xlink:href="#spark" x="720" y="705" opacity=".65"/>
+</svg>

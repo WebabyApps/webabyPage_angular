@@ -1,14 +1,12 @@
 <!-- home.component.html -->
 <ng-container *ngIf="viewModel$ | async as settings">
   <span id="main"></span>
-  <app-hero [variant]="settings.heroVariant" ngSkipHydration></app-hero>
+  <app-hero [variant]="settings.heroVariant" [appsSite]="settings.appsSite"
+            [showFilm]="settings.showFilm" ngSkipHydration></app-hero>
 
   <main id="content">
-  <section id="products" class="section">
-    <div class="container">
-      <h2>{{ 'home.sections.products.title' | transloco }}</h2>
-      <app-products-carousel [productSlugs]="settings.carouselProductSlugs"></app-products-carousel>
-    </div>
+  <section id="products">
+    <app-products-carousel [productSlugs]="settings.visibleSlugs"></app-products-carousel>
   </section>
 
   <section *ngIf="settings.showBlog" id="blog" class="section alt blog-section">

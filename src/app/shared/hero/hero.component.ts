@@ -15,17 +15,21 @@ import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { TranslocoModule } from '@jsverse/transloco';
 import { QRCodeComponent } from 'angularx-qrcode';
+import { MiologopedaVideoComponent } from '../miologopeda-video/miologopeda-video.component';
 import { HomepageHeroVariant } from '../../content/homepage-settings.models';
 
 @Component({
   selector: 'app-hero',
   standalone: true,
-  imports: [CommonModule, RouterModule, TranslocoModule, QRCodeComponent],
+  imports: [CommonModule, RouterModule, TranslocoModule, QRCodeComponent, MiologopedaVideoComponent],
   templateUrl: './hero.component.html',
-  styleUrls: ['./hero.component.scss'],
+  styleUrls: ['./hero.component.scss', './studio.scss'],
 })
 export class HeroComponent implements AfterViewInit, OnDestroy {
   readonly isBrowser: boolean;
+  @Input() appsSite?: boolean;
+  @Input() showFilm = false;
+  private visibility?: IntersectionObserver;
 
   @ViewChild('heroModelCanvas') private set heroModelCanvasRef(value: ElementRef<HTMLCanvasElement> | undefined) {
     this.heroModelCanvas = value;
@@ -87,6 +91,7 @@ export class HeroComponent implements AfterViewInit, OnDestroy {
       !this.isBrowser ||
       this.compact ||
       !this.showAppsHero ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
       this.heroModelDestroyed ||
       this.heroModelInitStarted ||
       !this.heroModelCanvas ||
@@ -234,8 +239,13 @@ export class HeroComponent implements AfterViewInit, OnDestroy {
   scrollToProducts() {
     if (!this.isBrowser) return;
 
-    const el = document.querySelector('#products');
-    if (el) (el as HTMLElement).scrollIntoView({ behavior: 'smooth', block: 'start' });
+    this.scrollToSection('products');
+  }
+
+  scrollToSection(id: string, event?: Event) {
+    event?.preventDefault();
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.getElementById(id)?.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth' });
   }
 
   private async initHeroModel(): Promise<void> {
@@ -247,11 +257,12 @@ export class HeroComponent implements AfterViewInit, OnDestroy {
       const THREE = await import('three');
       const { GLTFLoader } = await import('three/examples/jsm/loaders/GLTFLoader.js');
 
+      if (this.heroModelDestroyed || !this.showAppsHero || !canvas.isConnected) return;
       const renderer = new THREE.WebGLRenderer({
         canvas,
         alpha: true,
         antialias: true,
-        preserveDrawingBuffer: true,
+        preserveDrawingBuffer: false,
         powerPreference: 'high-performance',
       });
       renderer.setClearColor(0x000000, 0);
@@ -293,6 +304,7 @@ export class HeroComponent implements AfterViewInit, OnDestroy {
 
       const loader = new GLTFLoader();
       const gltf = await loader.loadAsync('/assets/hero/webaby-logo-model.glb');
+      if (this.heroModelDestroyed || this.heroModelRenderer !== renderer) return;
       const model = gltf.scene;
 
       model.traverse((node: any) => {
@@ -345,8 +357,14 @@ export class HeroComponent implements AfterViewInit, OnDestroy {
         this.heroModelReady = true;
       });
 
-      this.heroModelLastFrame = performance.now();
-      this.animateHeroModel(this.heroModelLastFrame);
+      this.visibility = new IntersectionObserver(([entry]) => {
+        cancelAnimationFrame(this.heroModelFrame);
+        if (entry.isIntersecting) {
+          this.heroModelLastFrame = performance.now();
+          this.animateHeroModel(this.heroModelLastFrame);
+        }
+      });
+      this.visibility.observe(stage);
     } catch (error) {
       console.error('[hero] GLB model failed to load', error);
       this.ngZone.run(() => {
@@ -436,6 +454,7 @@ export class HeroComponent implements AfterViewInit, OnDestroy {
   private stopHeroModel(): void {
     if (this.heroModelFrame) cancelAnimationFrame(this.heroModelFrame);
     this.heroModelFrame = 0;
+    this.visibility?.disconnect();
     this.heroModelResizeObserver?.disconnect();
     this.heroModelResizeObserver = undefined;
     this.disposeHeroModel();

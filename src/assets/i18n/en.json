@@ -40,7 +40,7 @@
         },
         "hero": {
             "cta": "Explore Products",
-            "lead": "Play \u2022 Learn \u2022 Imagine",
+            "lead": "Play • Learn • Imagine",
             "logoAria": "Webaby logo",
             "title": "Playful tech for learning"
         },
@@ -55,17 +55,17 @@
                 "prev": "Previous product"
             },
             "basketballShots": {
-                "desc": "Fun arcade-style hoops \u2014 aim, swipe, score!",
+                "desc": "Fun arcade-style hoops — aim, swipe, score!",
                 "imgAlt": "Basketball Shots game",
                 "title": "Basketball Shots"
             },
             "bibbleEcho": {
-                "desc": "Spirit upgrade\u2026 explore mindful echoes and reflection.",
+                "desc": "Spirit upgrade… explore mindful echoes and reflection.",
                 "imgAlt": "Bibble Echo app",
                 "title": "Bibble Echo"
             },
             "bubbleWord": {
-                "desc": "Fast-paced word puzzler\u2026 pop, spell, and race the clock!",
+                "desc": "Fast-paced word puzzler… pop, spell, and race the clock!",
                 "imgAlt": "Bubble Word game",
                 "title": "Bubble Word"
             },
@@ -84,7 +84,7 @@
                 "title": "DocuFlow"
             },
             "equationsTrainer": {
-                "desc": "Make algebra easy \u2014 practice solving linear systems step by step.",
+                "desc": "Make algebra easy — practice solving linear systems step by step.",
                 "imgAlt": "Equations trainer app",
                 "title": "System of Equations Trainer"
             },
@@ -95,7 +95,7 @@
             },
             "musiccolours": {
                 "desc": "A rhythm game where the screen changes colours to the beat and you must catch the current colour. Bonuses help you clear levels, and after 10 correct catches you advance to the next level. Watch out for the Death Gift and the time limit!",
-                "imgAlt": "Music Colours game \u2013 catch colours to the beat",
+                "imgAlt": "Music Colours game – catch colours to the beat",
                 "title": "Music Colours"
             },
             "musiccoloursSubscription": {
@@ -116,6 +116,69 @@
                 "desc": "Move your facebook posts in just a few clicks.",
                 "imgAlt": "App Social Migrate AI for your posts migration",
                 "title": "Social Migrate AI"
+            },
+            "aiDeveloper": {
+                "title": "AI Developer",
+                "category": "Real estate",
+                "imgAlt": "A rendering of two houses with gardens",
+                "desc": "Tour a house in 3D and try out interior layouts before you move in.",
+                "lead": "Take a virtual tour of a home. Compare floor plans with AI visualizations and see how you could furnish each room.",
+                "features": [
+                    [
+                        "3D tour",
+                        "View the home from different angles and change colors in the interactive model."
+                    ],
+                    [
+                        "Floor plans",
+                        "See how rooms connect on the ground floor and upstairs."
+                    ],
+                    [
+                        "AI visualizations",
+                        "Try different furniture layouts and explore sample designs for the interiors and garden."
+                    ]
+                ]
+            },
+            "miologopeda": {
+                "title": "Miologopeda",
+                "category": "Speech therapy",
+                "imgAlt": "Miologopeda logo with a voice waveform",
+                "desc": "An AI assistant for reviewing assessment results and planning speech therapy.",
+                "lead": "Miologopeda helps speech therapists review myofunctional assessment results and draft individual therapy plans. The clinician decides how to proceed.",
+                "features": [
+                    [
+                        "Assessment review",
+                        "Bring assessment results together and ask the assistant what else you might want to examine."
+                    ],
+                    [
+                        "Therapy plan",
+                        "Draft a sequence of therapy stages and select exercises for each patient."
+                    ],
+                    [
+                        "Voice chat",
+                        "Ask questions by voice and listen to answers drawn from the assistant’s knowledge base."
+                    ]
+                ]
+            },
+            "aiCost": {
+                "title": "AIGateway-X",
+                "category": "AI infrastructure",
+                "imgAlt": "AI processor with radiating circuit traces",
+                "desc": "Route requests to AI models, set token limits and track costs for each agent.",
+                "lead": "Connect your agents to a single AI gateway. See which agent uses the most tokens and how much its requests cost.",
+                "features": [
+                    [
+                        "Model selection",
+                        "Route requests from your agents to selected models through a shared gateway."
+                    ],
+                    [
+                        "Token limits",
+                        "Set how many tokens each agent can use to manage consumption."
+                    ],
+                    [
+                        "Agent costs",
+                        "Compare costs across agents and find out where your budget goes."
+                    ]
+                ]
             }
         },
         "sections": {
@@ -125,13 +188,35 @@
             "products": {
                 "title": "Products"
             }
+        },
+        "studio": {
+            "top": "We build",
+            "focus": "AI apps",
+            "classicTop": "Apps & games",
+            "classicFocus": "by Webaby",
+            "intro": "We build AI tools for professionals, from virtual home tours to speech therapy planning and model cost tracking.",
+            "classicIntro": "We make games that turn learning into play and apps that simplify everyday work.",
+            "cta": "Explore apps",
+            "movie": "Watch Miologopeda",
+            "heading": "Our apps",
+            "about": "About Webaby",
+            "ribbon": [
+                "AI agents",
+                "Web apps",
+                "3D visualization",
+                "Mobile apps",
+                "Education",
+                "Games"
+            ]
         }
     },
     "nav": {
         "about": "About Us",
         "contact": "Contact Us",
         "home": "Home",
-        "products": "Products"
+        "products": "Products",
+        "events": "Events",
+        "login": "Sign in"
     },
     "policy": {
         "global": {
@@ -146,5 +231,15 @@
         "twitter": "Twitter / X",
         "youtube": "YouTube"
     },
-    "title": "Webaby"
+    "title": "Webaby",
+    "productPage": {
+        "back": "All products",
+        "open": "Open app",
+        "more": "Explore app",
+        "features": "How it works",
+        "video": "Miologopeda in one minute",
+        "download": "Download video",
+        "pause": "Pause carousel",
+        "resume": "Resume carousel"
+    }
 }

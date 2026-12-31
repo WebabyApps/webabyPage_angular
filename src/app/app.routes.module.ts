@@ -13,6 +13,7 @@ import { EventDetailComponent } from './pages/events/event-detail.component';
 import { ProfileComponent } from './pages/profile/profile.component';
 import { inject } from '@angular/core';
 import { TranslocoService } from '@jsverse/transloco';
+import { AI_PRODUCTS } from './shared/models/producs.data';
 
 const supportedLangs = ['en', 'pl', 'de'] as const;
 type SupportedLang = typeof supportedLangs[number];
@@ -55,6 +56,12 @@ const localizedRoutes: Routes = [
 
   { path: 'privacy-policy', component: PrivacyPolicyEnComponent, resolve: { i18n: i18nResolver } },
   { path: 'products/:slug/privacy-policy', component: ProductPrivacyPolicyComponent, resolve: { i18n: i18nResolver } },
+  ...AI_PRODUCTS.map(product => ({
+    path: 'products/' + product.slug,
+    data: { product },
+    resolve: { i18n: i18nResolver },
+    loadComponent: () => import('./pages/ai-product/ai-product.component').then(m => m.AiProductComponent),
+  })),
   // --- Per-tutorial lazy "modules" (specific slugs first) ---
   { path: 'products/basketball-shots',
     loadChildren: () => import('./tutorials/basketball-shots/tutorial.route') },

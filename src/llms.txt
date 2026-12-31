@@ -13,6 +13,9 @@ Webaby focuses on software development, playful education, AI-assisted workflows
 
 ## Products
 
+- [AI Developer](https://webaby.io/products/aideveloper) offers a 3D home tour, floor plans and AI interior visualizations.
+- [Miologopeda](https://webaby.io/products/logopeda-assist) helps speech therapists review assessment results and plan therapy.
+- [AIGateway-X](https://webaby.io/products/ai-cost) routes AI requests and tracks token limits and spending per agent.
 - [DocuFlow](https://webaby.io/products/docuflow): Document workflow, KSeF invoicing, reporting, rentals, payments, banking sync, and archive management in one workspace.
 - [PlanetLingua](https://webaby.io/products/planetlingua): A gamified language learning web/PWA app with daily missions, listening, vocabulary, sentences, numbers, bonuses, and a leaderboard.
 - [FreeRide](https://webaby.io/products/free-ride): Carpooling app for offering and booking rides with Google Maps and AI route optimization.
