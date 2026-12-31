@@ -1,5 +1,5 @@
 import { APP_BASE_HREF } from '@angular/common';
-import { CommonEngine } from '@angular/ssr/node';
+import { CommonEngine, isMainModule } from '@angular/ssr/node';
 import express from 'express';
 import { fileURLToPath } from 'node:url';
 import { dirname, join, resolve } from 'node:path';
@@ -11,6 +11,7 @@ import { PRODUCTS } from './src/app/shared/models/producs.data';
 import {
   DEFAULT_HOMEPAGE_SETTINGS,
   HomepageSettings,
+  INITIAL_HOMEPAGE_HOST,
   INITIAL_HOMEPAGE_SETTINGS,
   normalizeHomepageSettings,
 } from './src/app/content/homepage-settings.models';
@@ -26,6 +27,11 @@ const pool = process.env['DATABASE_URL']
     })
   : null;
 let localHomepageSettings: HomepageSettings = { ...DEFAULT_HOMEPAGE_SETTINGS };
+
+// Older admin clients send only the original webaby.io carousel.
+type HomepageSettingsUpdate = Omit<HomepageSettings, 'appsCarouselProductSlugs'> & {
+  appsCarouselProductSlugs?: string[];
+};
 
 type SitemapEntry = {
   loc: string;
@@ -50,6 +56,7 @@ export function app(): express.Express {
       'webaby.io',
       'www.webaby.io',
       'webabyapps.webaby.io',
+      'webabyapps.localhost',
       'webabygames.webaby.io',
       'localhost',
       '127.0.0.1',
@@ -81,13 +88,20 @@ export function app(): express.Express {
   });
 
   server.put('/api/homepage-settings', async (req, res, next) => {
-    try {
-      if (!isAdminRequest(req)) {
-        res.status(403).json({ message: 'Admin access required' });
-        return;
-      }
+    if (!isAdminRequest(req)) {
+      res.status(403).json({ message: 'Admin access required' });
+      return;
+    }
 
-      const settings = validateHomepageSettings(req.body);
+    let settings: HomepageSettingsUpdate;
+    try {
+      settings = validateHomepageSettings(req.body);
+    } catch (error) {
+      res.status(400).json({ message: error instanceof Error ? error.message : 'Invalid homepage settings' });
+      return;
+    }
+
+    try {
       const adminEmail = req.header('x-admin-email')?.trim().toLowerCase() ?? '';
       res.json(await saveHomepageSettings(settings, adminEmail));
     } catch (err) {
@@ -208,6 +222,7 @@ export function app(): express.Express {
         publicPath: browserDistFolder,
         providers: [
           { provide: APP_BASE_HREF, useValue: baseUrl },
+          { provide: INITIAL_HOMEPAGE_HOST, useValue: req.hostname },
           { provide: INITIAL_HOMEPAGE_SETTINGS, useValue: homepageSettings },
         ],
       });
@@ -252,8 +267,9 @@ async function readHomepageSettings(): Promise<HomepageSettings> {
   if (!pool) return { ...localHomepageSettings };
 
   try {
+    // mapHomepageSettings also accepts rows from before the two carousels were split.
     const result = await pool.query(`
-      select show_blog, show_intro, hero_variant, carousel_product_slugs
+      select *
       from public.homepage_settings
       where id = 1
       limit 1
@@ -268,36 +284,42 @@ async function readHomepageSettings(): Promise<HomepageSettings> {
   }
 }
 
-async function saveHomepageSettings(settings: HomepageSettings, adminEmail: string): Promise<HomepageSettings> {
+async function saveHomepageSettings(settings: HomepageSettingsUpdate, adminEmail: string): Promise<HomepageSettings> {
   if (!pool) {
-    localHomepageSettings = { ...settings };
+    localHomepageSettings = {
+      ...settings,
+      appsCarouselProductSlugs: settings.appsCarouselProductSlugs ?? localHomepageSettings.appsCarouselProductSlugs,
+    };
     return { ...localHomepageSettings };
   }
 
   const result = await pool.query(`
     insert into public.homepage_settings
-      (id, show_blog, show_intro, hero_variant, carousel_product_slugs, updated_by_email, updated_at)
-    values (1, $1, $2, $3, $4, $5, now())
+      (id, show_blog, show_intro, hero_variant, carousel_product_slugs, apps_carousel_product_slugs, updated_by_email, updated_at)
+    values (1, $1, $2, $3, $4, coalesce($5::text[], $6), $7, now())
     on conflict (id) do update set
       show_blog = excluded.show_blog,
       show_intro = excluded.show_intro,
       hero_variant = excluded.hero_variant,
       carousel_product_slugs = excluded.carousel_product_slugs,
+      apps_carousel_product_slugs = coalesce($5, homepage_settings.apps_carousel_product_slugs),
       updated_by_email = excluded.updated_by_email,
       updated_at = now()
-    returning show_blog, show_intro, hero_variant, carousel_product_slugs
+    returning show_blog, show_intro, hero_variant, carousel_product_slugs, apps_carousel_product_slugs
   `, [
     settings.showBlog,
     settings.showIntro,
     settings.heroVariant,
     settings.carouselProductSlugs,
+    settings.appsCarouselProductSlugs ?? null,
+    DEFAULT_HOMEPAGE_SETTINGS.appsCarouselProductSlugs,
     adminEmail,
   ]);
 
   return mapHomepageSettings(result.rows[0]);
 }
 
-function validateHomepageSettings(value: unknown): HomepageSettings {
+function validateHomepageSettings(value: unknown): HomepageSettingsUpdate {
   if (!value || typeof value !== 'object') {
     throw new Error('Homepage settings payload is required');
   }
@@ -309,18 +331,27 @@ function validateHomepageSettings(value: unknown): HomepageSettings {
   if (input.heroVariant !== 'classic' && input.heroVariant !== 'apps') {
     throw new Error('heroVariant must be classic or apps');
   }
-  if (!Array.isArray(input.carouselProductSlugs) || !input.carouselProductSlugs.length) {
-    throw new Error('carouselProductSlugs must contain at least one product');
-  }
-
   const allowedProductSlugs = new Set(PRODUCTS.map((product) => product.slug));
-  if (input.carouselProductSlugs.some(
-    (slug) => typeof slug !== 'string' || !allowedProductSlugs.has(slug),
-  )) {
-    throw new Error('carouselProductSlugs contains an unknown product');
-  }
+  const validateSlugs = (key: 'carouselProductSlugs' | 'appsCarouselProductSlugs'): string[] => {
+    const slugs = input[key];
+    if (!Array.isArray(slugs) || !slugs.length) {
+      throw new Error(`${key} must contain at least one product`);
+    }
+    if (slugs.some((slug) => typeof slug !== 'string' || !allowedProductSlugs.has(slug))) {
+      throw new Error(`${key} contains an unknown product`);
+    }
+    return [...new Set(slugs)];
+  };
 
-  return normalizeHomepageSettings(input);
+  return {
+    showBlog: input.showBlog,
+    showIntro: input.showIntro,
+    heroVariant: input.heroVariant,
+    carouselProductSlugs: validateSlugs('carouselProductSlugs'),
+    appsCarouselProductSlugs: input.appsCarouselProductSlugs === undefined
+      ? undefined
+      : validateSlugs('appsCarouselProductSlugs'),
+  };
 }
 
 function mapHomepageSettings(row: Record<string, any>): HomepageSettings {
@@ -329,6 +360,7 @@ function mapHomepageSettings(row: Record<string, any>): HomepageSettings {
     showIntro: row['show_intro'],
     heroVariant: row['hero_variant'],
     carouselProductSlugs: row['carousel_product_slugs'],
+    appsCarouselProductSlugs: row['apps_carousel_product_slugs'],
   });
 }
 
@@ -630,4 +662,4 @@ function run(): void {
   });
 }
 
-run();
+if (isMainModule(import.meta.url)) run();

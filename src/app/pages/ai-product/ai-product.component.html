@@ -1,0 +1,45 @@
+<main *transloco="let t" [class]="product.slug">
+  <div class="page">
+    <a class="back" [routerLink]="localized.root()" fragment="products">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path d="M20 12H4m7-7-7 7 7 7"/>
+      </svg>
+      {{ t('productPage.back') }}
+    </a>
+    <div class="overview">
+      <div class="copy">
+        <div class="category">{{ t(key + '.category') }}</div>
+        <h1>{{ t(key + '.title') }}</h1>
+        <p>{{ t(key + '.lead') }}</p>
+        <a class="studio-action" [href]="product.appUrl" target="_blank" rel="noopener noreferrer">
+          {{ t('productPage.open') }}
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M5 19 19 5M6 5h13v13"/>
+          </svg>
+        </a>
+      </div>
+      @if (product.id === 'miologopeda') {
+        <figure>
+          <app-miologopeda-video />
+          <figcaption>{{ t('productPage.video') }} <span>01:00</span></figcaption>
+        </figure>
+      } @else {
+        <div class="visual">
+          <img [src]="product.img" [alt]="t(key + '.imgAlt')" fetchpriority="high">
+        </div>
+      }
+    </div>
+    <section>
+      <h2>{{ t('productPage.features') }}</h2>
+      <ol>
+        @for (feature of t(key + '.features'); track $index) {
+          <li>
+            <span aria-hidden="true">0{{ $index + 1 }}</span>
+            <h3>{{ feature[0] }}</h3>
+            <p>{{ feature[1] }}</p>
+          </li>
+        }
+      </ol>
+    </section>
+  </div>
+</main>

@@ -1,6 +1,7 @@
 import {
   AfterViewInit,
   OnInit,
+  inject,
   OnDestroy,
   Component,
   ElementRef,
@@ -13,50 +14,41 @@ import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { MatDialog, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { ProductDialogComponent } from '../product-dialog/product-dialog.component';
 import { TranslocoModule, TranslocoService } from '@jsverse/transloco';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { firstValueFrom, Subscription } from 'rxjs';
 import { take } from 'rxjs/operators';
-import { PRODUCTS } from '../models/producs.data';
+import { AI_PRODUCTS, PRODUCTS, CardProduct } from '../models/producs.data';
 import { Location } from '@angular/common';
 
-type CardProduct = {
-  id: string;  // i18n key
-  slug: string;
-  img: string;
-  appUrl?: string;
-  detailsUrl?: string;
-};
+import { LocalizedRoutingService } from '../../i18n/localized-routing.service';
 
 @Component({
   selector: 'app-products-carousel',
   standalone: true,
   templateUrl: './products-carousel.component.html',
   styleUrls: ['./products-carousel.component.scss'],
-  imports: [CommonModule, MatDialogModule, TranslocoModule],
+  imports: [CommonModule, MatDialogModule, TranslocoModule, RouterLink],
 })
 export class ProductsCarouselComponent implements AfterViewInit, OnInit, OnDestroy {
   @ViewChild('track', { static: false }) trackRef!: ElementRef<HTMLDivElement>;
 
+  readonly localized = inject(LocalizedRoutingService);
+  readonly hasPage = (product: CardProduct) => AI_PRODUCTS.includes(product);
   products: CardProduct[] = [...PRODUCTS];
+  canScroll = false;
+  paused = false;
+  private onScreen = false;
+  private hovered = false;
+  private focused = false;
+  private autoplay?: ReturnType<typeof setInterval>;
+  private observer?: IntersectionObserver;
+  private resizeObserver?: ResizeObserver;
+  private motion?: MediaQueryList;
 
   @Input() set productSlugs(value: string[] | null | undefined) {
-    const requestedSlugs = new Set(Array.isArray(value) && value.length
-      ? value
-      : PRODUCTS.map((product) => product.slug));
-    const selectedProducts = PRODUCTS.filter((product) => requestedSlugs.has(product.slug));
-
-    this.products = selectedProducts.length ? selectedProducts : [...PRODUCTS];
-    this.buildLoopProducts();
-
-    if (isPlatformBrowser(this.platformId)) {
-      queueMicrotask(() => this.jumpToRealStart());
-    }
+    const products = PRODUCTS.filter(p => value?.includes(p.slug));
+    this.products = products.length ? products : [...PRODUCTS];
   }
-
-  // ✅ LOOP: lista z klonami (opcja A)
-  loopProducts: CardProduct[] = [];
-  private readonly clones = 3; // ustaw tutaj: 1–3 (3 jest “najbezpieczniejsze”)
-  private isTeleporting = false;
 
   // dialog / url logic
   private dialogRef: MatDialogRef<ProductDialogComponent> | null = null;
@@ -65,7 +57,6 @@ export class ProductsCarouselComponent implements AfterViewInit, OnInit, OnDestr
   private openingNow = false;
 
   private qpSub?: Subscription;
-  private resizeHandler = () => this.nudge();
 
   constructor(
     private dialog: MatDialog,
@@ -80,7 +71,6 @@ export class ProductsCarouselComponent implements AfterViewInit, OnInit, OnDestr
   // INIT / DESTROY
   // =========================
   async ngOnInit() {
-    this.buildLoopProducts();
 
     if (!isPlatformBrowser(this.platformId)) return; // SSR — nie otwieraj dialogów
 
@@ -101,6 +91,10 @@ export class ProductsCarouselComponent implements AfterViewInit, OnInit, OnDestr
       if (this.isClosing || this.openingNow || this.dialog.openDialogs.length > 0 || this.dialogRef) return;
 
       const prod = this.products.find((p) => p.slug === slug);
+      if (prod && this.hasPage(prod)) {
+        await this.router.navigate(this.localized.path('products', prod.slug), { replaceUrl: true });
+        return;
+      }
       if (prod && !this.openingFromUrl) {
         this.openingFromUrl = true;
         await this.openDialog(prod, /*pushUrl*/ false);
@@ -110,165 +104,72 @@ export class ProductsCarouselComponent implements AfterViewInit, OnInit, OnDestr
   }
 
   ngAfterViewInit() {
-    if (!isPlatformBrowser(this.platformId)) return; // SSR — nie startuj timerów
-
-    this.startAutoplay();
-    window.addEventListener('resize', this.resizeHandler);
-    queueMicrotask(() => this.jumpToRealStart());
+    if (!isPlatformBrowser(this.platformId)) return;
+    const track = this.trackRef.nativeElement;
+    this.motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    this.onMotionChange();
+    this.motion.addEventListener('change', this.onMotionChange);
+    this.observer = new IntersectionObserver(([entry]) => {
+      this.onScreen = entry.intersectionRatio >= 0.4;
+      this.updateAutoplay();
+    }, { threshold: 0.4 });
+    this.observer.observe(track);
+    this.resizeObserver = new ResizeObserver(() => {
+      this.canScroll = track.scrollWidth > track.clientWidth + 1;
+      this.updateAutoplay();
+    });
+    this.resizeObserver.observe(track);
   }
 
   ngOnDestroy() {
-    this.stopAutoplay();
-    this.stopHover(false);
+    clearInterval(this.autoplay);
     this.qpSub?.unsubscribe();
-
-    if (this.scrollEndTimer) clearTimeout(this.scrollEndTimer);
-
-    if (isPlatformBrowser(this.platformId)) {
-      window.removeEventListener('resize', this.resizeHandler);
-    }
+    this.observer?.disconnect();
+    this.resizeObserver?.disconnect();
+    this.motion?.removeEventListener('change', this.onMotionChange);
   }
 
-  // =========================
-  // LOOP BUILD
-  // =========================
-  private buildLoopProducts() {
-    const n = this.products.length;
-    if (!n) {
-      this.loopProducts = [];
-      return;
-    }
-    const k = Math.min(this.clones, n);
-    const head = this.products.slice(0, k);
-    const tail = this.products.slice(n - k);
-    this.loopProducts = [...tail, ...this.products, ...head];
+  private onMotionChange = () => {
+    this.paused = !!this.motion?.matches;
+    this.updateAutoplay();
+  };
+
+  setPaused(value: boolean) {
+    this.paused = value;
+    this.updateAutoplay();
   }
 
-  trackByLoop = (i: number, p: CardProduct) => `${p.slug}__${i}`;
-
-  private jumpToRealStart() {
-    const t = this.trackRef?.nativeElement;
-    if (!t) return;
-    const step = this.cardWidth();
-    const n = this.products.length;
-    const k = Math.min(this.clones, n);
-    t.scrollLeft = step * k;
+  hover(value: boolean) {
+    this.hovered = value;
+    this.updateAutoplay();
   }
 
-  private maybeLoopTeleport() {
-    if (this.isTeleporting) return;
-  
-    const t = this.trackRef?.nativeElement;
-    if (!t) return;
-  
-    const step = this.cardWidth();
-    const n = this.products.length;
-    if (!n || !step) return;
-  
-    const k = Math.min(this.clones, n);
-  
-    const startReal = step * k;      // początek prawdziwych kart
-    const realLen   = step * n;      // długość “prawdziwego” segmentu
-    const endReal   = startReal + realLen;
-  
-    // mały margines żeby nie teleportować “w połowie snapa”
-    const margin = step * 0.7;
-  
-    // Jesteśmy w lewych klonach -> przesuń o +realLen (zachowaj offset)
-    if (t.scrollLeft < startReal - margin) {
-      this.isTeleporting = true;
-  
-      // WYŁĄCZ smooth na moment, żeby teleport był natychmiastowy
-      const prev = t.style.scrollBehavior;
-      t.style.scrollBehavior = 'auto';
-  
-      t.scrollLeft = t.scrollLeft + realLen;
-  
-      // wyczyść ewentualny snap, żeby nie “dobijał” po teleport
-      if (this.scrollEndTimer) clearTimeout(this.scrollEndTimer);
-  
-      queueMicrotask(() => {
-        t.style.scrollBehavior = prev || '';
-        this.isTeleporting = false;
-      });
-      return;
-    }
-  
-    // Jesteśmy w prawych klonach -> przesuń o -realLen (zachowaj offset)
-    if (t.scrollLeft > endReal + margin) {
-      this.isTeleporting = true;
-  
-      const prev = t.style.scrollBehavior;
-      t.style.scrollBehavior = 'auto';
-  
-      t.scrollLeft = t.scrollLeft - realLen;
-  
-      if (this.scrollEndTimer) clearTimeout(this.scrollEndTimer);
-  
-      queueMicrotask(() => {
-        t.style.scrollBehavior = prev || '';
-        this.isTeleporting = false;
-      });
-    }
-  }
-  
-
-  // =========================
-  // NATIVE MOBILE SWIPE HELPERS
-  // =========================
-  private scrollEndTimer: any = null;
-  private isUserInteracting = false;
-
-  onTouchStart() {
-    this.isUserInteracting = true;
-    this.stopAutoplay();
-    this.stopHover(false);
+  focus(value: boolean) {
+    this.focused = value;
+    this.updateAutoplay();
   }
 
-  onTouchEnd() {
-    this.isUserInteracting = false;
-    this.scheduleSnapAfterScroll();
-    this.startAutoplay();
+  private updateAutoplay() {
+    clearInterval(this.autoplay);
+    if (!this.onScreen || !this.canScroll || this.hovered || this.focused || this.paused) return;
+    this.autoplay = setInterval(() => {
+      if (!document.hidden && !this.dialogRef) this.move(1);
+    }, 6500);
   }
 
-  onTrackScroll() {
-    this.maybeLoopTeleport();
-  
-    if (!this.isUserInteracting && !this.isTeleporting) {
-      this.scheduleSnapAfterScroll();
-    }
-  }
-  
-
-  private scheduleSnapAfterScroll() {
-    if (this.scrollEndTimer) clearTimeout(this.scrollEndTimer);
-    this.scrollEndTimer = setTimeout(() => {
-      this.snapToNearestCard();
-    }, 120);
+  move(direction: number) {
+    const track = this.trackRef.nativeElement;
+    const [first, second] = Array.from(track.children) as HTMLElement[];
+    if (!second) return;
+    const step = second.offsetLeft - first.offsetLeft;
+    const max = track.scrollWidth - track.clientWidth;
+    const x = track.scrollLeft;
+    const left = direction > 0 && x >= max - 1 ? 0
+      : direction < 0 && x <= 1 ? max
+      : x + direction * step;
+    track.scrollTo({ left, behavior: this.motion?.matches ? 'instant' : 'smooth' });
   }
 
-  private snapToNearestCard() {
-    const t = this.trackRef?.nativeElement;
-    if (!t) return;
-
-    const step = this.cardWidth();
-    const n = this.products.length;
-    if (!step || !n) return;
-
-    const k = Math.min(this.clones, n);
-    const startReal = step * k;
-
-    const rel = t.scrollLeft - startReal;
-    const idx = Math.round(rel / step);
-    const target = startReal + idx * step;
-
-    t.scrollTo({ left: target, behavior: 'smooth' });
-    queueMicrotask(() => this.nudge());
-  }
-
-  // =========================
-  // DIALOG LOGIC (Twoje, bez zmian sensu)
-  // =========================
   private async ensureTranslationsReady(scope?: string) {
     await firstValueFrom(this.transloco.selectTranslation(scope));
   }
@@ -300,6 +201,7 @@ export class ProductsCarouselComponent implements AfterViewInit, OnInit, OnDestr
           relativeTo: this.route,
           queryParams: { product: p.slug },
           queryParamsHandling: 'merge',
+          preserveFragment: true,
           replaceUrl: false,
         });
       }
@@ -330,7 +232,7 @@ export class ProductsCarouselComponent implements AfterViewInit, OnInit, OnDestr
           slug: p.slug,
           desc: this.transloco.translate(`${base}.desc`),
           deepLink: this.buildDeepLink(p.slug),
-        } as any,
+        },
       });
 
       this.dialogRef.afterClosed().subscribe((reason) => {
@@ -376,97 +278,4 @@ export class ProductsCarouselComponent implements AfterViewInit, OnInit, OnDestr
       .toString();
   }
 
-  // =========================
-  // AUTOPLAY / ARROWS
-  // =========================
-  private autoplayId: any = null;
-  private hoverId: any = null;
-
-  private track(): HTMLDivElement {
-    const el = this.trackRef?.nativeElement;
-    if (!el) throw new Error('Track element not ready yet');
-    return el;
-  }
-
-  private gap() {
-    return 18;
-  }
-
-  private cardWidth() {
-    const c = this.track().querySelector('.card') as HTMLElement | null;
-    return (c?.getBoundingClientRect().width ?? 320) + this.gap();
-  }
-
-  private move(px: number) {
-    const t = this.track();
-    t.scrollLeft += px;
-    // ✅ loop ogarnia maybeLoopTeleport() wywoływane w onTrackScroll()
-  }
-
-  private easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3);
-  private easeInOutCubic = (t: number) =>
-    t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-
-  private animateBy(delta: number, dur = 420, ease = (t: number) => t) {
-    const t = this.track();
-    const startX = t.scrollLeft;
-    const s = performance.now();
-    return new Promise<void>((res) => {
-      const f = (n: number) => {
-        const k = Math.min(1, (n - s) / dur);
-        t.scrollLeft = startX + delta * ease(k);
-        if (k < 1) requestAnimationFrame(f);
-        else res();
-      };
-      requestAnimationFrame(f);
-    });
-  }
-
-  async spring(dir: number) {
-    this.stopAutoplay();
-    this.stopHover();
-    const d = this.cardWidth() * dir;
-    const over = d * 0.14;
-    await this.animateBy(d + over, 340, this.easeOutCubic);
-    await this.animateBy(-over, 180, this.easeInOutCubic);
-    this.startAutoplay();
-  }
-
-  private startAutoplay() {
-    if (!isPlatformBrowser(this.platformId)) return;
-
-    this.stopAutoplay();
-    this.autoplayId = setInterval(() => this.move(this.cardWidth()), 4000);
-  }
-
-  private stopAutoplay() {
-    if (this.autoplayId) {
-      clearInterval(this.autoplayId);
-      this.autoplayId = null;
-    }
-  }
-
-  hover(dir: number) {
-    if (!isPlatformBrowser(this.platformId)) return;
-
-    this.stopHover();
-    this.hoverId = setInterval(() => this.move(dir * 4), 16);
-    this.stopAutoplay();
-  }
-
-  stopHover(restartAutoplay = true) {
-    if (this.hoverId) {
-      clearInterval(this.hoverId);
-      this.hoverId = null;
-    }
-
-    if (restartAutoplay) this.startAutoplay();
-  }
-
-  private nudge() {
-    if (!isPlatformBrowser(this.platformId)) return;
-
-    // wymusza reflow/teleport check przez scroll eventy; bezpieczny “tick”
-    this.move(0);
-  }
 }

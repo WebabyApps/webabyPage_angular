@@ -15,7 +15,8 @@
       [attr.aria-label]="'aria.home' | transloco"
       title="{{ 'aria.home' | transloco }}"
     >
-      <img src="assets/logo_white_without_text.png" alt="Webaby logo" />
+      <img src="assets/logo_white_without_text.png" alt="" />
+      Webaby
     </a>
 
     <!-- SOCIAL -->
@@ -69,7 +70,7 @@
       </a>
 
       <a [routerLink]="localizedPath('events')" routerLinkActive="active" (click)="closeMenu()">
-        Eventy
+        {{ 'nav.events' | transloco }}
       </a>
 
       <a [routerLink]="localizedRoot()" fragment="about" (click)="closeMenu()">
@@ -96,8 +97,8 @@
       </ng-container>
 
       <ng-template #loginTextLink>
-        <a [routerLink]="localizedPath('login')" routerLinkActive="active" (click)="closeMenu()">
-          Login
+        <a class="sign-in" [routerLink]="localizedPath('login')" routerLinkActive="active" (click)="closeMenu()">
+          {{ 'nav.login' | transloco }}
         </a>
       </ng-template>
 

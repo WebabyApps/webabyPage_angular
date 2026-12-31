@@ -1,10 +1,11 @@
-import { isPlatformBrowser } from '@angular/common';
+import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Inject, Injectable, Optional, PLATFORM_ID, TransferState, makeStateKey } from '@angular/core';
-import { BehaviorSubject, Observable, catchError, of, tap } from 'rxjs';
+import { inject, Inject, Injectable, Optional, PLATFORM_ID, TransferState, makeStateKey } from '@angular/core';
+import { BehaviorSubject, Observable, catchError, map, of, tap } from 'rxjs';
 import {
   DEFAULT_HOMEPAGE_SETTINGS,
   HomepageSettings,
+  INITIAL_HOMEPAGE_HOST,
   INITIAL_HOMEPAGE_SETTINGS,
   normalizeHomepageSettings,
 } from './homepage-settings.models';
@@ -13,6 +14,9 @@ const TRANSFER_KEY = makeStateKey<HomepageSettings>('webaby.homepageSettings');
 
 @Injectable({ providedIn: 'root' })
 export class HomepageSettingsService {
+  private readonly hostname = (inject(INITIAL_HOMEPAGE_HOST, { optional: true })
+    ?? inject(DOCUMENT).location?.hostname ?? '').toLowerCase();
+  readonly isAppsSite = ['webabyapps.webaby.io', 'webabyapps.localhost'].includes(this.hostname);
   private readonly settingsSubject = new BehaviorSubject<HomepageSettings>(DEFAULT_HOMEPAGE_SETTINGS);
   readonly settings$ = this.settingsSubject.asObservable();
 
@@ -46,7 +50,8 @@ export class HomepageSettingsService {
 
   refresh(): Observable<HomepageSettings> {
     return this.http.get<HomepageSettings>('/api/homepage-settings').pipe(
-      tap((settings) => this.settingsSubject.next(normalizeHomepageSettings(settings))),
+      map(normalizeHomepageSettings),
+      tap((settings) => this.settingsSubject.next(settings)),
       catchError(() => of(this.current)),
     );
   }
@@ -58,7 +63,8 @@ export class HomepageSettingsService {
       normalizeHomepageSettings(settings),
       { headers },
     ).pipe(
-      tap((saved) => this.settingsSubject.next(normalizeHomepageSettings(saved))),
+      map(normalizeHomepageSettings),
+      tap((saved) => this.settingsSubject.next(saved)),
     );
   }
 }

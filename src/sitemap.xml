@@ -109,6 +109,21 @@
     <priority>0.72</priority>
   </url>
   <url>
+    <loc>https://webaby.io/products/aideveloper</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://webaby.io/products/logopeda-assist</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://webaby.io/products/ai-cost</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://webaby.io/products/docuflow</loc>
     <lastmod>2026-06-01</lastmod>
     <changefreq>monthly</changefreq>

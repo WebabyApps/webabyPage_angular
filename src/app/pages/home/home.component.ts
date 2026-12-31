@@ -38,8 +38,13 @@ export class HomeComponent {
   ]).pipe(
     map(([settings, params]) => {
       const previewVariant = params.get('hero');
+      const appsSite = this.homepageSettings.isAppsSite;
+      const visibleSlugs = appsSite ? settings.appsCarouselProductSlugs : settings.carouselProductSlugs;
       return {
-        ...settings,
+        showBlog: settings.showBlog,
+        appsSite,
+        visibleSlugs,
+        showFilm: visibleSlugs.includes('logopeda-assist'),
         heroVariant: previewVariant === 'classic' || previewVariant === 'apps'
           ? previewVariant
           : settings.heroVariant,

@@ -87,7 +87,7 @@ export class HeaderComponent implements AfterViewInit {
     const y = window.scrollY || 0;
     this.scrolled = y > 40;
 
-    const isMobile = window.innerWidth <= 900;
+    const isMobile = window.innerWidth <= 980;
     if (isMobile) {
       const goingDown = y > this.lastY + 5;
       const goingUp = y < this.lastY - 5;
@@ -107,7 +107,7 @@ export class HeaderComponent implements AfterViewInit {
   @HostListener('window:orientationchange')
   onViewportChange() {
     if (!isPlatformBrowser(this.platformId)) return;
-    if (window.innerWidth > 900) this.closeMenu();
+    if (window.innerWidth > 980) this.closeMenu();
   }
 
   @HostListener('window:keydown', ['$event'])
@@ -131,7 +131,7 @@ export class HeaderComponent implements AfterViewInit {
    *  ----------------*/
   private startInactivityTimer() {
     this.clearInactivityTimer();
-    if (!isPlatformBrowser(this.platformId) || window.innerWidth > 900) return; // tylko mobile
+    if (!isPlatformBrowser(this.platformId) || window.innerWidth > 980) return; // tylko mobile
     this.inactivityTimer = setTimeout(() => {
       this.closeMenu();
     }, 4000); // 4 sekundy

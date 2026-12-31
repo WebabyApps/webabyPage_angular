@@ -1,46 +1,55 @@
-<div class="carousel" *transloco="let t">
-  <button class="car-arrow left"
-          [attr.aria-label]="t('home.products.aria.prev')"
-          (mouseenter)="hover(-1)"
-          (mouseleave)="stopHover()"
-          (click)="spring(-1)">&#10094;</button>
+<div *transloco="let t" class="carousel" (mouseenter)="hover(true)" (mouseleave)="hover(false)">
+  <div class="section-head">
+    <h2>{{ t('home.studio.heading') }}</h2>
+    @if (canScroll) {
+      <div class="controls">
+        <button type="button" class="pause" [attr.aria-label]="t(paused ? 'productPage.resume' : 'productPage.pause')"
+                (click)="setPaused(!paused)">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path [attr.d]="paused ? 'M6 4v16l14-8z' : 'M5 4h5v16H5zM14 4h5v16h-5z'"/>
+          </svg>
+        </button>
+        @for (direction of [-1, 1]; track direction) {
+          <button type="button" [attr.aria-label]="t(direction === 1 ? 'home.products.aria.next' : 'home.products.aria.prev')"
+                  (click)="move(direction)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                 [class.prev]="direction === -1" aria-hidden="true">
+              <path d="M3 12h17m-7-7 7 7-7 7"/>
+            </svg>
+          </button>
+        }
+      </div>
+    }
+  </div>
 
-          <div #track class="car-track"
-          (touchstart)="onTouchStart()"
-          (touchend)="onTouchEnd()"
-          (touchcancel)="onTouchEnd()"
-          (scroll)="onTrackScroll()">
-          
-          <article class="card"
-          *ngFor="let p of loopProducts; let i = index; trackBy: trackByLoop"
-          role="button"
-          tabindex="0"
-          (click)="openDialog(p)"
-          (keyup.enter)="openDialog(p)"
-          (dragstart)="$event.preventDefault()">
- 
-
-     
-         <img [src]="p.img"
-              draggable="false"
-              (dragstart)="$event.preventDefault()"
-              [attr.aria-label]="t('home.products.' + p.id + '.imgAlt') || t('home.products.' + p.id + '.title')"
-              decoding="async"
-              loading="lazy"
-              fetchpriority="low"
-              [attr.alt]="t('home.products.' + p.id + '.imgAlt') || t('home.products.' + p.id + '.title')">
-     
-         <div class="card-body">
-           <h3>{{ t('home.products.' + p.id + '.title') }}</h3>
-           <p class="desc">{{ t('home.products.' + p.id + '.desc') }}</p>
-         </div>
-       </article>
-     </div>
-     
-
-  <button class="car-arrow right"
-          [attr.aria-label]="t('home.products.aria.next')"
-          (mouseenter)="hover(1)"
-          (mouseleave)="stopHover()"
-          (click)="spring(1)">&#10095;</button>
+  <div #track class="car-track" (focusin)="focus(true)" (focusout)="focus(false)"
+       (touchstart)="setPaused(true)" (keydown.arrowleft)="move(-1)" (keydown.arrowright)="move(1)">
+    @for (product of products; track product.slug) {
+      @let key = 'home.products.' + product.id;
+      <article class="card">
+        <div class="art" [class.speech]="product.id === 'miologopeda'">
+          <img [src]="product.img" [alt]="t(key + '.imgAlt')" draggable="false" loading="lazy" decoding="async">
+          @if (hasPage(product)) {
+            <span class="category">{{ t(key + '.category') }}</span>
+          }
+          @if (product.id === 'miologopeda') {
+            <span class="duration"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1v14l11-7z" fill="currentColor"/></svg>01:00</span>
+          }
+        </div>
+        <div class="card-body">
+          <h3>
+            @if (hasPage(product)) {
+              <a [routerLink]="localized.path('products', product.slug)">{{ t(key + '.title') }}</a>
+            } @else {
+              <button type="button" (click)="openDialog(product)">{{ t(key + '.title') }}</button>
+            }
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M5 19 19 5M6 5h13v13"/>
+            </svg>
+          </h3>
+          <p>{{ t(key + '.desc') }}</p>
+        </div>
+      </article>
+    }
+  </div>
 </div>
