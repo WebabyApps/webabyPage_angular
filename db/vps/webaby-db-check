@@ -1,0 +1,16 @@
+#!/bin/sh
+set -eu
+test -S /var/lib/webaby-db/socket/.s.PGSQL.5432
+. /etc/webaby-db/client.env
+# Send the password over stdin, never through docker arguments or logs.
+printf '%s\n' "$WEBABY_PG_PASSWORD" | docker exec -i webaby-db sh -ec '
+  read -r PGPASSWORD
+  export PGPASSWORD
+  result=$(psql -XAt -U webaby_site -d webaby -v ON_ERROR_STOP=1 -c "
+    begin;
+    update public.homepage_settings set carousel_product_slugs = carousel_product_slugs
+      where id=1 and cardinality(apps_carousel_product_slugs)>0 and cardinality(carousel_product_slugs)>0;
+    rollback;")
+  echo "$result" | grep -qx "UPDATE 1"
+'
+echo 'PostgreSQL read and rollback check passed'

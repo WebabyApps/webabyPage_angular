@@ -20,12 +20,23 @@ const SITE_URL = process.env['SITE_URL'] ?? 'https://webaby.io';
 const SITEMAP_LANGS = ['pl', 'en', 'de'];
 const { Pool } = pg;
 loadLocalEnv();
-const pool = process.env['DATABASE_URL']
+const socket = process.env['WEBABY_PG_SOCKET'];
+if (socket && (!socket.startsWith('/') || !process.env['WEBABY_PG_PASSWORD'])) {
+  throw new Error('Missing local Webaby PostgreSQL configuration');
+}
+const pool = socket
+  ? new Pool({
+      host: socket, user: 'webaby_site', database: 'webaby',
+      password: process.env['WEBABY_PG_PASSWORD'], ssl: false,
+      connectionTimeoutMillis: 4000,
+    })
+  : process.env['DATABASE_URL']
   ? new Pool({
       connectionString: process.env['DATABASE_URL'],
       ssl: { rejectUnauthorized: true },
     })
   : null;
+pool?.on('error', (err) => console.error('Idle Postgres connection failed', err.name));
 let localHomepageSettings: HomepageSettings = { ...DEFAULT_HOMEPAGE_SETTINGS };
 
 // Older admin clients send only the original webaby.io carousel.
@@ -267,13 +278,13 @@ function requirePool(): pg.Pool {
   return pool;
 }
 
-// Limit connection attempts during a Neon quota outage. Keep writes on Postgres.
+// Keep serving the last known list while the local database restarts.
 let retryAt = 0;
 let lastSettings: HomepageSettings | undefined;
-function quotaOutage(error: unknown): boolean {
-  if (!(error instanceof Error) || (error as pg.DatabaseError).code !== '53000' ||
-      !/exceeded the quota/i.test(error.message)) return false;
-  retryAt = Date.now() + 60_000;
+function databaseUnavailable(error: unknown): boolean {
+  const code = (error as { code?: string })?.code ?? '';
+  if (!['ECONNREFUSED','ECONNRESET','ENOENT','ETIMEDOUT','57P01','57P03','53000'].includes(code)) return false;
+  retryAt = Date.now() + 15_000;
   return true;
 }
 
@@ -281,45 +292,24 @@ function readOnlySettings(): HomepageSettings {
   return { ...(lastSettings ?? { ...DEFAULT_HOMEPAGE_SETTINGS, heroVariant: 'apps' }), readOnly: true };
 }
 
-// The two SSR services share one database. Migration 007 locks the table
-// and only fills null selections, even if both services recover together.
-let recovery: Promise<void> | undefined;
-async function recoverCarouselColumn(): Promise<void> {
-  const file = join(dirname(fileURLToPath(import.meta.url)), '007_ai_carousel_products.sql');
-  const sql = readFileSync(file, 'utf8');
-  const client = await requirePool().connect();
-  try {
-    await client.query(sql);
-  } finally {
-    client.release(true);
-  }
-}
-
 async function readHomepageSettings(): Promise<HomepageSettings> {
   if (!pool) return { ...localHomepageSettings };
   if (Date.now() < retryAt) return readOnlySettings();
 
   try {
-    // mapHomepageSettings also accepts rows from before the two carousels were split.
     const result = await pool.query(`
-      select *
+      select show_blog, show_intro, hero_variant, carousel_product_slugs, apps_carousel_product_slugs
       from public.homepage_settings
       where id = 1
       limit 1
     `);
 
     if (!result.rows[0]) return { ...DEFAULT_HOMEPAGE_SETTINGS };
-    const row = result.rows[0];
-    if (!('apps_carousel_product_slugs' in row) &&
-        existsSync(join(dirname(fileURLToPath(import.meta.url)), '007_ai_carousel_products.sql'))) {
-      recovery ??= recoverCarouselColumn().finally(() => { recovery = undefined; });
-      await recovery;
-    }
-    lastSettings = mapHomepageSettings(row);
+    lastSettings = mapHomepageSettings(result.rows[0]);
     return lastSettings;
   } catch (error) {
     // Pozwala wdrożyć kod przed migracją bez wyłączania całej strony SSR.
-    if (quotaOutage(error)) return readOnlySettings();
+    if (databaseUnavailable(error)) return readOnlySettings();
     if (isUndefinedTableError(error)) return { ...DEFAULT_HOMEPAGE_SETTINGS };
     throw error;
   }
@@ -415,7 +405,7 @@ async function publicContent<T, F>(query: () => Promise<T>, fallback: F): Promis
   try {
     return await query();
   } catch (error) {
-    if (quotaOutage(error)) return fallback;
+    if (databaseUnavailable(error)) return fallback;
     throw error;
   }
 }
