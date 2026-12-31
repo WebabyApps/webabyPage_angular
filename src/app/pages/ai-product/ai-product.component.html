@@ -11,8 +11,11 @@
         <div class="category">{{ t(key + '.category') }}</div>
         <h1>{{ t(key + '.title') }}</h1>
         <p>{{ t(key + '.lead') }}</p>
+        @if (product.id === 'aiExamTutor') {
+          <p class="store-name">Google Play · Matura i Ósmoklasista bez Spiny<br>{{ t(key + '.publisher') }} · Webaby</p>
+        }
         <a class="studio-action" [href]="product.appUrl" target="_blank" rel="noopener noreferrer">
-          {{ t('productPage.open') }}
+          {{ t(product.id === 'aiExamTutor' ? key + '.open' : 'productPage.open') }}
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M5 19 19 5M6 5h13v13"/>
           </svg>

@@ -117,6 +117,29 @@
         "desc": "Eine Sprachlern-App mit täglichen 30-Minuten-Missionen, Spiel-Boni, Reisen zwischen Sprachplaneten und Raketen-Anpassung.",
         "imgAlt": "PlanetLingua – tägliches Sprachenlernen mit spielerischem Fortschritt"
       },
+      "aiExamTutor": {
+        "title": "Egzaminy bez Spiny",
+        "category": "Bildung",
+        "imgAlt": "Egzaminy bez Spiny",
+        "desc": "Dein persönlicher KI-Tutor für die polnische Matura und die Abschlussprüfung der achten Klasse 2027.",
+        "lead": "Dein persönlicher KI-Tutor für die polnische Matura und die Abschlussprüfung der achten Klasse 2027.",
+        "publisher": "Anbieter",
+        "open": "App öffnen (Anmeldung erforderlich)",
+        "features": [
+          [
+            "Prüfung auswählen",
+            "Wähle die Matura oder die Prüfung der achten Klasse, lege dein Fach fest und plane deine Lernzeit."
+          ],
+          [
+            "Mit CKE-Aufgaben üben",
+            "Löse Prüfungsaufgaben aus früheren Jahren und finde heraus, welche Themen du wiederholen solltest."
+          ],
+          [
+            "Den KI-Tutor fragen",
+            "Wenn du nicht weiterkommst, bitte um einen Tipp oder lass dir einen einzelnen Schritt erklären."
+          ]
+        ]
+      },
       "aiDeveloper": {
         "title": "AI Developer",
         "category": "Immobilien",
