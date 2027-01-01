@@ -1,3 +1,4 @@
+import { UiSoundDirective } from '../ui-sound.service';
 import {
   AfterViewInit,
   Component,
@@ -21,7 +22,7 @@ import { HomepageHeroVariant } from '../../content/homepage-settings.models';
 @Component({
   selector: 'app-hero',
   standalone: true,
-  imports: [CommonModule, RouterModule, TranslocoModule, QRCodeComponent, MiologopedaVideoComponent],
+  imports: [UiSoundDirective, CommonModule, RouterModule, TranslocoModule, QRCodeComponent, MiologopedaVideoComponent],
   templateUrl: './hero.component.html',
   styleUrls: ['./hero.component.scss', './studio.scss'],
 })

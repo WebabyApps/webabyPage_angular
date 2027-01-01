@@ -2,7 +2,7 @@
 import { Injectable, inject } from '@angular/core';
 import { TranslocoService } from '@jsverse/transloco';
 import { startWith, switchMap, of } from 'rxjs';
-import { PRODUCT_APP_NAME_EN, PRODUCT_APP_NAME_PL, PRODUCT_APP_NAME_DE } from './product-meta';
+import { PRODUCT_APP_NAME, ProductSlug } from './product-meta';
 import { tryPolicyEn } from './policy-registry.en';
 import { tryPolicyPl } from './policy-registry.pl';
 import { tryPolicyDe } from './policy-registry.de';
@@ -23,15 +23,7 @@ export class PolicyService {
 
   getAppName(slug?: string | null): string {
     const s = norm(slug);
-    if (!s) return 'Webaby App';
-    const en = (PRODUCT_APP_NAME_EN as any)[s];
-    const pl = (PRODUCT_APP_NAME_PL as any)[s];
-    const de = (PRODUCT_APP_NAME_DE as any)[s];
-    switch (this.getLang()) {
-      case 'pl': return pl ?? en ?? s;
-      case 'de': return de ?? en ?? s;
-      default:   return en ?? s;
-    }
+    return Object.hasOwn(PRODUCT_APP_NAME, s) ? PRODUCT_APP_NAME[s as ProductSlug] : s || 'Webaby App';
   }
 
   // ✅ globalna jako Observable (na wzór działającej już /privacy-policy)

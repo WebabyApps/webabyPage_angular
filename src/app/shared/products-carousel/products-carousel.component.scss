@@ -60,10 +60,6 @@ h2::before { content: '//'; margin-right: .38em; font-weight: 400; color: var(--
   overflow: hidden;
   background: #111524;
   img { position: absolute; width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
-  &.exam {
-    background: linear-gradient(120deg, #0b123d, #050315);
-    img { object-fit: contain; }
-  }
   &.speech {
     background: url('/assets/products/logopeda-assist/voice.svg') center / cover;
     img { width: 30%; height: auto; border-radius: 50%; box-shadow: 0 0 45px #77f2d85e; }

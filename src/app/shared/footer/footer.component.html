@@ -1,20 +1,9 @@
 <footer class="site-footer">
   <div class="container footer-row">
 
-    <!-- Jeśli jesteśmy na stronie produktu, pokaż link do polityki tego produktu -->
-    <a *ngIf="productSlug; else globalPolicy"
-       mat-button
-       class="privacy-link"
-       [routerLink]="['/products', productSlug, 'privacy-policy']">
-      Privacy policy
+    <a mat-button class="privacy-link" [routerLink]="privacyPath">
+      {{ 'nav.privacy' | transloco }}
     </a>
-
-    <!-- Globalna polityka -->
-    <ng-template #globalPolicy>
-      <a mat-button class="privacy-link" [routerLink]="['/privacy-policy']">
-        Privacy policy
-      </a>
-    </ng-template>
 
     <p>© <span>{{year}}</span> Webaby</p>
     <div class="social">

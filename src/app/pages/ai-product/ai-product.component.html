@@ -1,6 +1,6 @@
 <main *transloco="let t" [class]="product.slug">
   <div class="page">
-    <a class="back" [routerLink]="localized.root()" fragment="products">
+    <a class="back" uiSound="tap" [routerLink]="localized.root()" fragment="products">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
         <path d="M20 12H4m7-7-7 7 7 7"/>
       </svg>
@@ -14,7 +14,7 @@
         @if (product.id === 'aiExamTutor') {
           <p class="store-name">Google Play · Matura i Ósmoklasista bez Spiny<br>{{ t(key + '.publisher') }} · Webaby</p>
         }
-        <a class="studio-action" [href]="product.appUrl" target="_blank" rel="noopener noreferrer">
+        <a class="studio-action" uiSound="chime" [href]="product.appUrl" target="_blank" rel="noopener noreferrer">
           {{ t(product.id === 'aiExamTutor' ? key + '.open' : 'productPage.open') }}
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M5 19 19 5M6 5h13v13"/>
