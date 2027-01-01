@@ -1,0 +1,8 @@
+.policy-page {
+  width: min(74ch, var(--content-width));
+  margin: 0 auto;
+  padding: clamp(100px, 10vw, 135px) 0 64px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.7;
+}

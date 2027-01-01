@@ -1,3 +1,4 @@
+import { UiSoundDirective, UiSoundService } from '../ui-sound.service';
 import {
   Component,
   HostListener,
@@ -20,9 +21,11 @@ import { LocalizedRoutingService } from '../../i18n/localized-routing.service';
   templateUrl: './header.component.html',
   styleUrls: ['./header.component.scss'],
   standalone: true,
-  imports: [CommonModule, RouterLink, RouterLinkActive, TranslocoModule, LanguageSwitcherComponent]
+  imports: [UiSoundDirective, CommonModule, RouterLink, RouterLinkActive, TranslocoModule, LanguageSwitcherComponent]
 })
 export class HeaderComponent implements AfterViewInit {
+  readonly sounds = inject(UiSoundService);
+
   private router = inject(Router);
   private platformId = inject(PLATFORM_ID);
   private localizedRouting = inject(LocalizedRoutingService);

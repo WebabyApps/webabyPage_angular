@@ -10,7 +10,7 @@
       fragment="main"
       routerLinkActive="active"
       [routerLinkActiveOptions]="{ exact: true }"
-      (click)="closeMenu()"
+      uiSound="tap" (click)="closeMenu()"
       class="brand"
       [attr.aria-label]="'aria.home' | transloco"
       title="{{ 'aria.home' | transloco }}"
@@ -38,10 +38,23 @@
       </a>
     </div>
 
-    
- 
-    <!-- HAMBURGER -->
-<button class="hamburger"
+    <button type="button" class="sound-toggle"
+            [attr.aria-label]="'nav.sounds' | transloco"
+            [attr.title]="'nav.sounds' | transloco"
+            [attr.aria-pressed]="sounds.enabled()"
+            (click)="sounds.toggle()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11 4 5 9H2v6h3l6 5z"/>
+        @if (sounds.enabled()) {
+          <path d="M15 8a6 6 0 0 1 0 8M18 5a10 10 0 0 1 0 14"/>
+        } @else {
+          <path d="m16 9 6 6m0-6-6 6"/>
+        }
+      </svg>
+    </button>
+
+<button class="hamburger" uiSound="pop"
         aria-label="Open menu"
         [attr.aria-expanded]="menuOpen"
         (click)="toggleMenu()"
@@ -56,28 +69,28 @@
         fragment="main"
         routerLinkActive="active"
         [routerLinkActiveOptions]="{ exact: true }"
-        (click)="closeMenu()"
+        uiSound="tap" (click)="closeMenu()"
       >
         {{ 'nav.home' | transloco }}
       </a>
 
-      <a [routerLink]="localizedRoot()" fragment="products" (click)="closeMenu()">
+      <a [routerLink]="localizedRoot()" fragment="products" uiSound="tap" (click)="closeMenu()">
         {{ 'nav.products' | transloco }}
       </a>
 
-      <a [routerLink]="localizedPath('blog')" routerLinkActive="active" (click)="closeMenu()">
+      <a [routerLink]="localizedPath('blog')" routerLinkActive="active" uiSound="tap" (click)="closeMenu()">
         Blog
       </a>
 
-      <a [routerLink]="localizedPath('events')" routerLinkActive="active" (click)="closeMenu()">
+      <a [routerLink]="localizedPath('events')" routerLinkActive="active" uiSound="tap" (click)="closeMenu()">
         {{ 'nav.events' | transloco }}
       </a>
 
-      <a [routerLink]="localizedRoot()" fragment="about" (click)="closeMenu()">
+      <a [routerLink]="localizedRoot()" fragment="about" uiSound="tap" (click)="closeMenu()">
         {{ 'nav.about' | transloco }}
       </a>
 
-      <a [routerLink]="localizedRoot()" fragment="contact" (click)="closeMenu()">
+      <a [routerLink]="localizedRoot()" fragment="contact" uiSound="tap" (click)="closeMenu()">
         {{ 'nav.contact' | transloco }}
       </a>
 
@@ -85,7 +98,7 @@
         <a
           [routerLink]="localizedPath('login')"
           routerLinkActive="active"
-          (click)="closeMenu()"
+          uiSound="tap" (click)="closeMenu()"
           class="account-link logged-in"
           [attr.aria-label]="'Account: ' + user.name"
           [attr.title]="user.name"
@@ -97,7 +110,7 @@
       </ng-container>
 
       <ng-template #loginTextLink>
-        <a class="sign-in" [routerLink]="localizedPath('login')" routerLinkActive="active" (click)="closeMenu()">
+        <a class="sign-in" [routerLink]="localizedPath('login')" routerLinkActive="active" uiSound="tap" (click)="closeMenu()">
           {{ 'nav.login' | transloco }}
         </a>
       </ng-template>
@@ -109,7 +122,7 @@
 </nav>
 
 <!-- BACKDROP (pokazuje się tylko gdy menu otwarte) -->
-<div class="menu-backdrop" *ngIf="menuOpen" (click)="closeMenu()"></div>
+<div class="menu-backdrop" *ngIf="menuOpen" uiSound="tap" (click)="closeMenu()"></div>
 
 
     <!-- NAV -->

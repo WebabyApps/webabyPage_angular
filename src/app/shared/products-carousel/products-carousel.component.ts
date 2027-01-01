@@ -1,3 +1,4 @@
+import { UiSoundDirective, UiSoundService } from '../ui-sound.service';
 import {
   AfterViewInit,
   OnInit,
@@ -27,9 +28,11 @@ import { LocalizedRoutingService } from '../../i18n/localized-routing.service';
   standalone: true,
   templateUrl: './products-carousel.component.html',
   styleUrls: ['./products-carousel.component.scss'],
-  imports: [CommonModule, MatDialogModule, TranslocoModule, RouterLink],
+  imports: [UiSoundDirective, CommonModule, MatDialogModule, TranslocoModule, RouterLink],
 })
 export class ProductsCarouselComponent implements AfterViewInit, OnInit, OnDestroy {
+  readonly sounds = inject(UiSoundService);
+
   @ViewChild('track', { static: false }) trackRef!: ElementRef<HTMLDivElement>;
 
   readonly localized = inject(LocalizedRoutingService);

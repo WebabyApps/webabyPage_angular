@@ -120,7 +120,7 @@
             "aiExamTutor": {
                 "title": "Egzaminy bez Spiny",
                 "category": "Education",
-                "imgAlt": "Egzaminy bez Spiny",
+                "imgAlt": "Robot in a graduation cap with a gold tassel – Egzaminy bez Spiny",
                 "desc": "Your personal AI tutor for the 2027 Polish Matura and eighth-grade exams.",
                 "lead": "Your personal AI tutor for the 2027 Polish Matura and eighth-grade exams.",
                 "publisher": "Developer",
@@ -234,6 +234,8 @@
         }
     },
     "nav": {
+        "sounds": "Interface sounds",
+        "privacy": "Privacy policy",
         "about": "About Us",
         "contact": "Contact Us",
         "home": "Home",

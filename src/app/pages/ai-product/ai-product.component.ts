@@ -1,3 +1,4 @@
+import { UiSoundDirective } from '../../shared/ui-sound.service';
 import { Component, inject } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { TranslocoModule } from '@jsverse/transloco';
@@ -7,7 +8,7 @@ import { MiologopedaVideoComponent } from '../../shared/miologopeda-video/miolog
 
 @Component({
   standalone: true,
-  imports: [RouterLink, TranslocoModule, MiologopedaVideoComponent],
+  imports: [UiSoundDirective, RouterLink, TranslocoModule, MiologopedaVideoComponent],
   templateUrl: './ai-product.component.html',
   styleUrl: './ai-product.component.scss',
 })
