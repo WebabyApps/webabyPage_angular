@@ -85,7 +85,8 @@
 .main-nav a { padding: 8px 0; color: #d3d9e7; transition: color .18s; }
 .main-nav a:hover, .main-nav a.active { color: var(--ice); }
 .main-nav .sign-in { border-left: 1px solid #ffffff30; padding-left: 24px; }
-@media (max-width: 1190px) {
+@media (max-width: 1279px) {
+  .nav-row { gap: 12px; }
   .social { display: none; }
   .main-nav { gap: 16px; font-size: 14px; }
   .main-nav .sign-in { padding-left: 14px; }
@@ -178,3 +179,18 @@
 }
 
   	 
+
+.sound-toggle {
+  display: grid;
+  place-items: center;
+  flex: 0 0 40px;
+  height: 40px;
+  margin-left: auto;
+  border: 1px solid #ffffff30;
+  border-radius: 50%;
+  color: #b7c1d6;
+  background: transparent;
+  cursor: pointer;
+  &[aria-pressed="true"] { color: var(--ice); }
+  &:hover, &:focus-visible { background: #72edff10; border-color: var(--ice); }
+}

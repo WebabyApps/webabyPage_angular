@@ -120,7 +120,7 @@
       "aiExamTutor": {
         "title": "Egzaminy bez Spiny",
         "category": "Bildung",
-        "imgAlt": "Egzaminy bez Spiny",
+        "imgAlt": "Roboter mit Doktorhut und goldener Quaste – Egzaminy bez Spiny",
         "desc": "Dein persönlicher KI-Tutor für die polnische Matura und die Abschlussprüfung der achten Klasse 2027.",
         "lead": "Dein persönlicher KI-Tutor für die polnische Matura und die Abschlussprüfung der achten Klasse 2027.",
         "publisher": "Anbieter",
@@ -234,6 +234,8 @@
     }
   },
   "nav": {
+    "sounds": "Bedientöne",
+    "privacy": "Datenschutzerklärung",
     "about": "Über uns",
     "contact": "Kontakt",
     "home": "Startseite",

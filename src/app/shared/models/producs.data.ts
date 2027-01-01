@@ -6,12 +6,15 @@ export type CardProduct = {
   detailsUrl?: string;
 };
 
-export const AI_PRODUCTS: CardProduct[] = [
-  { id: 'aiExamTutor', slug: 'aiexamtutor', img: 'assets/products/aiexamtutor/icon.png', appUrl: 'https://aiexamtutor.webaby.io/' },
+const aiProducts = [
+  { id: 'aiExamTutor', slug: 'aiexamtutor', img: 'assets/products/aiexamtutor/graduate.svg', appUrl: 'https://aiexamtutor.webaby.io/' },
   { id: 'aiDeveloper', slug: 'aideveloper', img: 'assets/products/aideveloper/house.webp', appUrl: 'https://aideveloper.webaby.io/' },
   { id: 'miologopeda', slug: 'logopeda-assist', img: 'assets/products/logopeda-assist/logo.png', appUrl: 'https://logopeda-assist.webaby.io/login' },
   { id: 'aiCost', slug: 'ai-cost', img: 'assets/products/ai-cost/gateway.svg', appUrl: 'https://ai-cost.webaby.io/login' },
-];
+] as const satisfies readonly CardProduct[];
+
+export type AiProductSlug = typeof aiProducts[number]['slug'];
+export const AI_PRODUCTS: readonly CardProduct[] = aiProducts;
 
 export const PRODUCTS: CardProduct[] = [
   ...AI_PRODUCTS,

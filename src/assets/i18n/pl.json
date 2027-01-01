@@ -120,7 +120,7 @@
             "aiExamTutor": {
                 "title": "Egzaminy bez Spiny",
                 "category": "Edukacja",
-                "imgAlt": "Egzaminy bez Spiny",
+                "imgAlt": "Robot w birecie z żółtym chwostem – Egzaminy bez Spiny",
                 "desc": "Matura i egzamin ósmoklasisty 2027. Twój osobisty korepetytor AI.",
                 "lead": "Matura i egzamin ósmoklasisty 2027. Twój osobisty korepetytor AI.",
                 "publisher": "Producent",
@@ -234,6 +234,8 @@
         }
     },
     "nav": {
+        "sounds": "Dźwięki interfejsu",
+        "privacy": "Polityka prywatności",
         "about": "O nas",
         "contact": "Kontakt",
         "home": "Strona główna",

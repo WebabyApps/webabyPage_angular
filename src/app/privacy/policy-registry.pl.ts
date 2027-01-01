@@ -1,3 +1,4 @@
+import type { AiProductSlug } from '../shared/models/producs.data';
 import { PRIVACY_POLICY_PL } from './privacy-policy-text.pl';
 
 const CHILDREN_DATA_SAFETY_POLICY_PL = `
@@ -89,7 +90,49 @@ const MUSIC_COLOURS_POLICY_PL = `
   <p>Ostatnia aktualizacja: styczeń 2026</p>
 `;
 
+const aiPolicy = (body: string) => `
+  <h1>Polityka prywatności – {{appName}}</h1>
+  ${body}
+  <h2>Twoje prawa i kontakt</h2>
+  <p>W sprawach dotyczących danych w aplikacji {{appName}} <a href="/pl#contact">napisz do Webaby</a>. Podaj nazwę aplikacji i opisz, z której funkcji korzystasz. Nie przesyłaj haseł ani danych innych osób.</p>
+  <p>W zakresie przewidzianym przez RODO możesz poprosić o dostęp do danych, ich poprawienie, usunięcie, ograniczenie przetwarzania lub przeniesienie. Możesz też wnieść sprzeciw, wycofać udzieloną zgodę lub złożyć skargę do organu nadzorczego.</p>
+`;
+
+const AI_POLICIES_PL: Record<AiProductSlug, string> = {
+  aiexamtutor: aiPolicy(`
+    <h2>Nauka bez konta</h2>
+    <p>W trybie gościa możesz wybrać egzamin i rozwiązywać zadania bez rejestracji. Aplikacja zapisuje ustawienia i postępy w pamięci urządzenia. Jeśli wyczyścisz dane witryny lub aplikacji, możesz utracić te postępy.</p>
+    <h2>Korepetytor AI</h2>
+    <p>Gdy prosisz o pomoc, aplikacja wysyła na serwer pytanie i kontekst rozmowy. Model AI wykorzystuje je do przygotowania odpowiedzi. Wystarczy treść zadania. Pomiń nazwisko, nazwę szkoły i dane innych osób.</p>
+    <p>Serwer używa adresu IP do ograniczania liczby zapytań. Dzienny licznik gościa jest przypisany do identyfikatora obliczonego z adresu IP i daty. Przy naliczaniu kolejnych zapytań serwer usuwa liczniki z poprzednich dni.</p>
+    <h2>Opcje dodatkowe</h2>
+    <p>Jeśli kupujesz Premium przez Stripe, Stripe obsługuje płatność. Serwer sprawdza ważność dostępu za pomocą identyfikatora kodu Premium. W prywatnym portalu synchronizacja może przesyłać na serwer postępy i notatki. Jeśli włączysz przypomnienia, aplikacja użyje danych wybranego kanału do ich wysyłania.</p>
+  `),
+  aideveloper: aiPolicy(`
+    <h2>Wirtualny spacer</h2>
+    <p>Wybór domu, piętra i wariantu wykończenia określa, które rzuty i wizualizacje zobaczysz. Podczas pobierania materiałów serwer otrzymuje adres IP i informacje o żądanym pliku.</p>
+    <h2>Zapytanie o inwestycję</h2>
+    <p>Gdy wysyłasz formularz, przekazujesz treść wiadomości i podane dane kontaktowe zespołowi inwestycji, aby mógł odpowiedzieć. Jeśli zespół korzysta z klasyfikacji AI, do modelu trafia treść zapytania po zamaskowaniu adresów e-mail, telefonów i linków. Nie wpisuj dodatkowych danych osobowych w treści.</p>
+  `),
+  'logopeda-assist': aiPolicy(`
+    <h2>Konto specjalisty</h2>
+    <p>Dane logowania służą do potwierdzenia tożsamości użytkownika i zapewnienia dostępu do narzędzi gabinetu.</p>
+    <h2>Wyniki badań i rozmowy z AI</h2>
+    <p>Asystent przetwarza wprowadzone obserwacje, wyniki badań i pytania, aby zaproponować ćwiczenia i plan terapii. Informacje o zdrowiu wymagają szczególnej ochrony. Pomijaj nazwiska, numery PESEL i inne dane pozwalające rozpoznać pacjenta.</p>
+    <p>Rozmowa głosowa wymaga dostępu do mikrofonu w celu rozpoznania mowy. Uprawnienie możesz cofnąć w ustawieniach urządzenia lub przeglądarki.</p>
+    <h2>Dane pacjenta</h2>
+    <p>Jeśli pytanie dotyczy dokumentacji z wizyty, skontaktuj się bezpośrednio z gabinetem, który przeprowadził badanie.</p>
+  `),
+  'ai-cost': aiPolicy(`
+    <h2>Konto i zapytania do modeli</h2>
+    <p>Bramka wykorzystuje dane logowania do kontroli dostępu. Przesyła treść zapytania agenta do dostawcy wybranego modelu AI i przekazuje odpowiedź agentowi. Usuń z zapytań hasła, klucze API i zbędne dane osobowe.</p>
+    <h2>Limity i koszty</h2>
+    <p>Identyfikator agenta, wybrany model i liczba wykorzystanych tokenów pozwalają sprawdzić limity oraz obliczyć i wyświetlić koszty. Zapytaj administratora swojej organizacji, jakie modele są włączone i kto ma dostęp do raportów.</p>
+  `),
+};
+
 export const POLICY_BY_SLUG_PL: Record<string, string> = {
+  ...AI_POLICIES_PL,
   'abc-land': CHILDREN_DATA_SAFETY_POLICY_PL,
   'bubble-world': BUBBLE_WORLD_POLICY_PL,
   'basketball-shots': BASKETBALL_SHOTS_POLICY_PL,
@@ -116,7 +159,7 @@ function normalizeHtmlPolicy(html: string): string {
 
 export function tryPolicyPl(slug?: string | null): string | undefined {
   const s = normSlug(slug);
-  const html = s ? POLICY_BY_SLUG_PL[s] : undefined;
+  const html = Object.hasOwn(POLICY_BY_SLUG_PL, s) ? POLICY_BY_SLUG_PL[s] : undefined;
   return html ? normalizeHtmlPolicy(html) : undefined;
 }
 

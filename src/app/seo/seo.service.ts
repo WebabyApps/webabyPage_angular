@@ -235,6 +235,11 @@ export class SeoService {
     const productSlug = this.productSlug(routePath);
     if (productSlug) {
       const product = PRODUCTS.find((item) => item.slug === productSlug);
+      if (product && routePath.endsWith('/privacy-policy')) {
+        const name = this.transloco.translate('home.products.' + product.id + '.title');
+        const label = this.transloco.translate('nav.privacy');
+        return { title: `${label} – ${name} | Webaby`, description: `${name} – ${label}`, path };
+      }
       if (product && AI_PRODUCTS.includes(product)) {
         const key = 'home.products.' + product.id;
         return {
