@@ -100,13 +100,34 @@ const aiPolicy = (body: string) => `
 
 const AI_POLICIES_PL: Record<AiProductSlug, string> = {
   aiexamtutor: aiPolicy(`
+    <p><strong>Ostatnia aktualizacja:</strong> 2 stycznia 2027 r. Polityka dotyczy strony aiexamtutor.webaby.io i aplikacji na Androida „Matura, Ósmoklasista bez Spiny”.</p>
+    <p>Administratorem danych jest Webaby sp. z o.o., e-mail: <a href="mailto:contact@webaby.io">contact@webaby.io</a>. Nie wyświetlamy reklam, nie sprzedajemy danych i nie używamy narzędzi śledzących.</p>
     <h2>Nauka bez konta</h2>
-    <p>W trybie gościa możesz wybrać egzamin i rozwiązywać zadania bez rejestracji. Aplikacja zapisuje ustawienia i postępy w pamięci urządzenia. Jeśli wyczyścisz dane witryny lub aplikacji, możesz utracić te postępy.</p>
-    <h2>Korepetytor AI</h2>
-    <p>Gdy prosisz o pomoc, aplikacja wysyła na serwer pytanie i kontekst rozmowy. Model AI wykorzystuje je do przygotowania odpowiedzi. Wystarczy treść zadania. Pomiń nazwisko, nazwę szkoły i dane innych osób.</p>
-    <p>Serwer używa adresu IP do ograniczania liczby zapytań. Dzienny licznik gościa jest przypisany do identyfikatora obliczonego z adresu IP i daty. Przy naliczaniu kolejnych zapytań serwer usuwa liczniki z poprzednich dni.</p>
-    <h2>Opcje dodatkowe</h2>
-    <p>Jeśli kupujesz Premium przez Stripe, Stripe obsługuje płatność. Serwer sprawdza ważność dostępu za pomocą identyfikatora kodu Premium. W prywatnym portalu synchronizacja może przesyłać na serwer postępy i notatki. Jeśli włączysz przypomnienia, aplikacja użyje danych wybranego kanału do ich wysyłania.</p>
+    <p>Możesz wybrać egzamin i rozwiązywać zadania bez rejestracji. Postęp, odpowiedzi, notatki, ustawienia i historia czatu są zapisane na Twoim urządzeniu. Znikną, gdy usuniesz dane witryny lub aplikację.</p>
+    <h2>Korepetytor AI i lektor</h2>
+    <p>Gdy prosisz o pomoc, aplikacja wysyła na serwer pytanie, ostatnie wiadomości i dane o nauce potrzebne do odpowiedzi. Bez konta przetwarza je otwarty model językowy na serwerze używanym przez Webaby. Po zalogowaniu do portalu pytania przetwarza OpenAI, a tekst czytany przez lektora Google Cloud. Nagrania lektora mogą pozostać w pamięci podręcznej serwera. Nie zapisujemy rozmów w bazie na serwerze.</p>
+    <p>Wystarczy treść zadania. Pomiń nazwisko, nazwę szkoły i dane innych osób. Dzienny limit pytań gościa liczymy za pomocą skrótu adresu IP i daty. Usuwamy go przy pierwszym pytaniu następnego dnia.</p>
+    <p>AI może się mylić. Gdy zgłaszasz odpowiedź AI, zapisujemy jej treść, powód i komentarz, bez nazwy użytkownika i adresu IP. Zgłoszenia przechowujemy tak długo, jak są potrzebne do poprawy bezpieczeństwa.</p>
+    <h2>Konto w portalu</h2>
+    <p>Na serwerze przechowujemy nazwę użytkownika (nie musi być prawdziwa), skrót hasła, postęp w nauce i zeszyty – do usunięcia konta lub zeszytu.</p>
+    <h2>Kamera, mikrofon i lekcje na żywo</h2>
+    <p>Aplikacja prosi o dostęp dopiero wtedy, gdy włączasz kamerę lub mikrofon w lekcji na żywo albo robisz zdjęcie rozwiązania. Możesz odmówić i dalej się uczyć. Głos i obraz płyną bezpośrednio między uczestnikami i nie są nagrywane. Uczestnicy widzą też podane imię, tablicę i udostępniony arkusz. Tablica jest w pamięci serwera najwyżej 12 godzin od ostatniej aktywności. Do nawiązania połączenia używamy serwera STUN firmy Google, który widzi adres IP. W przeglądarce rozpoznawanie mowy może obsługiwać jej producent.</p>
+    <h2>Przypomnienia i płatności</h2>
+    <p>Jeśli włączysz przypomnienia, serwer przechowuje adres e-mail, numer telefonu albo identyfikator komunikatora oraz plan nauki do czasu prośby o usunięcie. Wiadomości dostarcza wybrana usługa: Resend, WhatsApp, Telegram lub Discord.</p>
+    <p>Jeśli kupujesz Premium na stronie, płatność obsługuje Stripe. My przechowujemy identyfikator płatności, skrót kodu Premium i datę ważności. Nie widzimy danych karty. W aplikacji na Androida nie ma zakupów.</p>
+    <h2>Dzienniki serwera</h2>
+    <p>Adres IP, czas i adres zapytania oraz typ przeglądarki przechowujemy około 14 dni ze względów bezpieczeństwa.</p>
+    <h2>Jak usunąć konto i dane</h2>
+    <ol>
+      <li>Otwórz aplikację albo <a href="https://aiexamtutor.webaby.io/">stronę Egzaminy bez Spiny</a> i zaloguj się.</li>
+      <li>Wejdź w <strong>Ustawienia</strong> i znajdź kartę <strong>Usuń konto</strong>.</li>
+      <li>Podaj hasło i wybierz <strong>Usuń na zawsze</strong>.</li>
+    </ol>
+    <p>Od razu usuwamy konto, postęp i kod dla rodzica. Jeśli uczysz się bez konta, w tym samym miejscu usuniesz dane z urządzenia. Gdy nie możesz się zalogować albo chcesz usunąć zeszyty, przypomnienia lub dane z kopii zapasowych, napisz na <a href="mailto:contact@webaby.io">contact@webaby.io</a> i podaj nazwę użytkownika. Odpowiemy najpóźniej w ciągu miesiąca.</p>
+    <h2>Dzieci i młodzież</h2>
+    <p>Aplikacja jest dla uczniów od 13. roku życia. Jeśli masz mniej niż 16 lat, konto, przypomnienia i lekcje na żywo uzgodnij z rodzicem lub opiekunem. Rodzic może poprosić nas o usunięcie danych dziecka.</p>
+    <h2>Podstawa prawna i bezpieczeństwo</h2>
+    <p>Dane potrzebne do działania usługi przetwarzamy, aby ją świadczyć (art. 6 ust. 1 lit. b RODO). Dzienniki, limity i zgłoszenia – ze względu na bezpieczeństwo, czyli nasz uzasadniony interes (lit. f). Przypomnienia, kamerę i mikrofon – za Twoją zgodą (lit. a). Dostawcy spoza Europejskiego Obszaru Gospodarczego mogą przetwarzać dane poza nim na podstawie mechanizmów przewidzianych w RODO. Połączenie jest szyfrowane, a haseł nie przechowujemy w jawnej postaci.</p>
   `),
   aideveloper: aiPolicy(`
     <h2>Wirtualny spacer</h2>

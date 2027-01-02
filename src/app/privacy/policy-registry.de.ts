@@ -11,13 +11,34 @@ const aiPolicy = (body: string) => `
 
 const AI_POLICIES_DE: Record<AiProductSlug, string> = {
   aiexamtutor: aiPolicy(`
+    <p><strong>Letzte Aktualisierung:</strong> 2. Januar 2027. Diese Erklärung gilt für die Website aiexamtutor.webaby.io und die Android-App „Matura, Ósmoklasista bez Spiny“.</p>
+    <p>Verantwortlich ist Webaby sp. z o.o., E-Mail: <a href="mailto:contact@webaby.io">contact@webaby.io</a>. Wir zeigen keine Werbung, verkaufen keine Daten und verwenden keine Tracking-Werkzeuge.</p>
     <h2>Lernen ohne Konto</h2>
-    <p>Als Gast kannst du ohne Registrierung eine Prüfung auswählen und Aufgaben lösen. Die App speichert Einstellungen und Lernfortschritte auf deinem Gerät. Beim Löschen der Website- oder App-Daten können diese Fortschritte verloren gehen.</p>
-    <h2>KI-Nachhilfe</h2>
-    <p>Wenn du um Hilfe bittest, sendet die App deine Frage und den Gesprächskontext an den Server. Das KI-Modell erstellt daraus eine Antwort. Die Aufgabenstellung genügt. Lass deinen Namen, deine Schule und Angaben zu anderen Personen weg.</p>
-    <p>Der Server nutzt deine IP-Adresse, um Anfragen zu begrenzen. Der Tageszähler für Gäste verwendet eine aus IP-Adresse und Datum abgeleitete Kennung. Beim Zählen neuer Anfragen löscht der Server die Zähler vergangener Tage.</p>
-    <h2>Zusatzfunktionen</h2>
-    <p>Beim Kauf von Premium über Stripe wickelt Stripe die Zahlung ab. Der Server prüft den Zugang anhand einer Kennung des Premium-Codes. Im privaten Portal kann die Synchronisierung Lernfortschritte und Notizen an den Server übertragen. Für aktivierte Erinnerungen verwendet die App die Kontaktdaten des gewählten Kanals.</p>
+    <p>Du kannst ohne Registrierung eine Prüfung auswählen und Aufgaben lösen. Lernfortschritt, Antworten, Notizen, Einstellungen und Chatverlauf liegen auf deinem Gerät. Sie verschwinden, wenn du die Websitedaten löschst oder die App entfernst.</p>
+    <h2>KI-Nachhilfe und Sprecher</h2>
+    <p>Wenn du um Hilfe bittest, sendet die App deine Frage, die letzten Nachrichten und die für die Antwort nötigen Lerndaten an den Server. Ohne Konto verarbeitet sie ein offenes Sprachmodell auf einem von Webaby genutzten Server. Nach der Anmeldung im Portal verarbeitet OpenAI die Fragen und Google Cloud den vorgelesenen Text. Sprachaufnahmen des Sprechers können im Server-Cache bleiben. Wir speichern Gespräche nicht in einer Serverdatenbank.</p>
+    <p>Die Aufgabenstellung genügt. Lass deinen Namen, deine Schule und Angaben zu anderen Personen weg. Das Tageslimit für Gäste zählen wir mit einem Hashwert aus IP-Adresse und Datum. Er wird bei der ersten Frage am nächsten Tag gelöscht.</p>
+    <p>KI kann Fehler machen. Wenn du eine KI-Antwort meldest, speichern wir ihren Text, den Grund und deinen Kommentar, ohne Benutzernamen und IP-Adresse. Wir bewahren Meldungen auf, solange sie zur Verbesserung der Sicherheit nötig sind.</p>
+    <h2>Portalkonto</h2>
+    <p>Der Server speichert Benutzernamen (er muss nicht echt sein), Passwort-Hash, Lernfortschritt und Hefte, bis du das Konto oder das Heft löschst.</p>
+    <h2>Kamera, Mikrofon und Live-Unterricht</h2>
+    <p>Die App fragt erst nach Zugriff, wenn du Kamera oder Mikrofon im Live-Unterricht einschaltest oder deine Lösung fotografierst. Du kannst ablehnen und weiterlernen. Ton und Bild laufen direkt zwischen den Teilnehmenden und werden nicht aufgezeichnet. Teilnehmende sehen auch den eingegebenen Namen, die Tafel und die geteilte Prüfung. Die Tafel bleibt höchstens 12 Stunden nach der letzten Aktivität im Serverspeicher. Für den Verbindungsaufbau nutzen wir einen STUN-Server von Google, der die IP-Adresse sieht. Im Browser kann dessen Hersteller die Spracherkennung übernehmen.</p>
+    <h2>Erinnerungen und Zahlungen</h2>
+    <p>Wenn du Erinnerungen aktivierst, speichert der Server E-Mail-Adresse, Telefonnummer oder Messenger-Kennung und deinen Lernplan, bis du die Löschung verlangst. Nachrichten stellt der gewählte Dienst zu: Resend, WhatsApp, Telegram oder Discord.</p>
+    <p>Beim Kauf von Premium auf der Website wickelt Stripe die Zahlung ab. Wir speichern Zahlungskennung, Hash des Premium-Codes und Ablaufdatum. Kartendaten sehen wir nicht. In der Android-App gibt es keine Käufe.</p>
+    <h2>Serverprotokolle</h2>
+    <p>IP-Adresse, Zeit und Adresse der Anfrage sowie Browsertyp speichern wir aus Sicherheitsgründen etwa 14 Tage.</p>
+    <h2>Konto und Daten löschen</h2>
+    <ol>
+      <li>Öffne die App oder die <a href="https://aiexamtutor.webaby.io/">Website Egzaminy bez Spiny</a> und melde dich an.</li>
+      <li>Öffne <strong>Ustawienia</strong> (Einstellungen) und suche die Karte <strong>Usuń konto</strong> (Konto löschen).</li>
+      <li>Gib dein Passwort ein und wähle <strong>Usuń na zawsze</strong> (Endgültig löschen).</li>
+    </ol>
+    <p>Wir löschen Konto, Lernfortschritt und Elterncode sofort. Wenn du ohne Konto lernst, kannst du die Daten auf deinem Gerät an derselben Stelle löschen. Wenn du dich nicht anmelden kannst oder Hefte, Erinnerungen oder Daten aus Sicherungskopien löschen lassen willst, schreibe an <a href="mailto:contact@webaby.io">contact@webaby.io</a> und nenne deinen Benutzernamen. Wir antworten spätestens innerhalb eines Monats.</p>
+    <h2>Kinder und Jugendliche</h2>
+    <p>Die App ist für Lernende ab 13 Jahren. Wenn du unter 16 bist, sprich Konto, Erinnerungen und Live-Unterricht mit einem Elternteil oder Vormund ab. Eltern können die Löschung der Daten ihres Kindes verlangen.</p>
+    <h2>Rechtsgrundlage und Sicherheit</h2>
+    <p>Die für den Dienst nötigen Daten verarbeiten wir, um ihn bereitzustellen (Art. 6 Abs. 1 lit. b DSGVO). Protokolle, Limits und Meldungen dienen der Sicherheit und damit unserem berechtigten Interesse (lit. f). Erinnerungen, Kamera und Mikrofon beruhen auf deiner Einwilligung (lit. a). Anbieter außerhalb des Europäischen Wirtschaftsraums können Daten dort auf Grundlage der in der DSGVO vorgesehenen Mechanismen verarbeiten. Die Verbindung ist verschlüsselt, Passwörter speichern wir nie im Klartext.</p>
   `),
   aideveloper: aiPolicy(`
     <h2>Virtueller Rundgang</h2>

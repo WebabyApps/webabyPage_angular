@@ -32,6 +32,9 @@ try {
       assert.ok(body?.includes(name) && body.includes(label), path);
       assert.ok(body.includes(`href="/${lang}#contact"`), path);
       assert.doesNotMatch(body, /{{|2024|slug:/);
+      if (slug === 'aiexamtutor') {
+        for (const text of ['mailto:contact@webaby.io', 'Webaby sp. z o.o.', 'OpenAI', 'Google Cloud', 'Usuń konto']) assert.ok(body.includes(text), `${path}: ${text}`);
+      }
     }
   }
   assert.match(await render('/products/aiexamtutor/privacy-policy'), /<h1[^>]*>Privacy policy for Egzaminy bez Spiny/);

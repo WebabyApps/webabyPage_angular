@@ -11,13 +11,34 @@ const aiPolicy = (body: string) => `
 
 const AI_POLICIES_EN: Record<AiProductSlug, string> = {
   aiexamtutor: aiPolicy(`
+    <p><strong>Last updated:</strong> 2 January 2027. This policy covers the aiexamtutor.webaby.io website and the Android app “Matura, Ósmoklasista bez Spiny”.</p>
+    <p>The data controller is Webaby sp. z o.o., email: <a href="mailto:contact@webaby.io">contact@webaby.io</a>. We show no ads, do not sell data and use no tracking tools.</p>
     <h2>Studying without an account</h2>
-    <p>Guests can choose an exam and practise without registering. The app saves settings and progress on your device. Clearing site or app data may erase that progress.</p>
-    <h2>AI tutor</h2>
-    <p>When you ask for help, the app sends your question and conversation context to the server. The AI model uses them to prepare a reply. Include just the exercise. Leave out your name, school and other people’s details.</p>
-    <p>The server uses your IP address to limit requests. A guest’s daily counter uses an identifier derived from the IP address and date. The server deletes previous days’ counters as it counts new requests.</p>
-    <h2>Optional features</h2>
-    <p>If you buy Premium through Stripe, Stripe processes the payment. The server checks your access using an identifier derived from the Premium code. In the private portal, sync can send progress and notes to the server. If you enable reminders, the app uses the contact details for your chosen channel to deliver them.</p>
+    <p>You can choose an exam and practise without registering. Progress, answers, notes, settings and chat history are stored on your device. They disappear when you clear site data or remove the app.</p>
+    <h2>AI tutor and narrator</h2>
+    <p>When you ask for help, the app sends the server your question, recent messages and the study data needed to answer. Without an account, they are processed by an open language model on a server used by Webaby. When you are signed in to the portal, OpenAI processes questions and Google Cloud processes text read by the narrator. Narrator recordings may stay in the server cache. We do not store conversations in a server database.</p>
+    <p>Include just the exercise. Leave out your name, school and other people’s details. We count a guest’s daily questions using a hash of the IP address and date. It is deleted with the first question of the next day.</p>
+    <p>AI can make mistakes. When you report an AI reply, we store its text, the reason and your comment, without your username or IP address. We keep reports for as long as they are needed to improve safety.</p>
+    <h2>Portal account</h2>
+    <p>The server stores your username (it does not have to be real), a password hash, study progress and notebooks until you delete the account or notebook.</p>
+    <h2>Camera, microphone and live lessons</h2>
+    <p>The app asks for access only when you turn on the camera or microphone in a live lesson or take a photo of your solution. You can refuse and keep studying. Audio and video travel directly between participants and are not recorded. Participants also see the name you enter, the whiteboard and the shared exam paper. The whiteboard stays in server memory for at most 12 hours after the last activity. We use a Google STUN server to set up the connection, and it sees your IP address. In a web browser, speech recognition may be handled by the browser’s maker.</p>
+    <h2>Reminders and payments</h2>
+    <p>If you enable reminders, the server stores your email address, phone number or messenger identifier and your study plan until you ask us to delete them. Messages are delivered by the service you choose: Resend, WhatsApp, Telegram or Discord.</p>
+    <p>If you buy Premium on the website, Stripe processes the payment. We store the payment identifier, a hash of the Premium code and the expiry date. We never see card details. The Android app has no purchases.</p>
+    <h2>Server logs</h2>
+    <p>We keep the IP address, request time and address, and browser type for about 14 days for security.</p>
+    <h2>How to delete your account and data</h2>
+    <ol>
+      <li>Open the app or the <a href="https://aiexamtutor.webaby.io/">Egzaminy bez Spiny website</a> and sign in.</li>
+      <li>Go to <strong>Ustawienia</strong> (Settings) and find the <strong>Usuń konto</strong> (Delete account) card.</li>
+      <li>Enter your password and choose <strong>Usuń na zawsze</strong> (Delete forever).</li>
+    </ol>
+    <p>We immediately delete the account, progress and parent code. If you study without an account, you can erase the data on your device in the same place. If you cannot sign in, or want notebooks, reminders or backup data deleted, write to <a href="mailto:contact@webaby.io">contact@webaby.io</a> and give your username. We will reply within one month.</p>
+    <h2>Children and teenagers</h2>
+    <p>The app is for students aged 13 and over. If you are under 16, agree on an account, reminders and live lessons with a parent or guardian. A parent can ask us to delete a child’s data.</p>
+    <h2>Legal basis and security</h2>
+    <p>We process the data needed to run the service in order to provide it (Article 6(1)(b) GDPR). Logs, limits and reports are processed for security, which is our legitimate interest (point (f)). Reminders, camera and microphone rely on your consent (point (a)). Providers outside the European Economic Area may process data there under the mechanisms set out in the GDPR. Connections are encrypted and passwords are never stored in plain text.</p>
   `),
   aideveloper: aiPolicy(`
     <h2>Virtual tour</h2>
